@@ -8,8 +8,7 @@
 #### 修訂後的GUI布局（移除不必要部分）
 以下是更新後的`ScrewForm`類，僅保留與鎖附螺絲核心流程相關的元件：
 
-<xaiArtifact artifact_id="5465c437-f79b-4c50-a9a0-4682640165cd" artifact_version_id="a84d0e3b-5c91-4f48-b2af-1228c81e89be" title="ScrewForm.cs" contentType="text/x-csharp">
-
+```
 namespace BU18Screw
 {
     partial class ScrewForm
@@ -161,14 +160,12 @@ namespace BU18Screw
         private MtdViewTextBox tbSFISmsg;
     }
 }
-
-</xaiArtifact>
+```
 
 #### 修訂後的IOTable.csv（移除不必要DIO）
 以下是根據GUI更新後的`IOTable.csv`，僅保留與鎖附螺絲核心流程相關的DIO：
 
-<xaiArtifact artifact_id="9042a6c0-1436-44bb-93e5-9e4f063cc24c" artifact_version_id="e9c35fd1-53dc-4104-bab2-c4d6f7e9cb42" title="IOTable.csv" contentType="text/csv">
-
+```
 Key,CardIndex,DI(I)/DO(O),Port,Bit,TypeData
 AssemConnect,0,I,1,2,inputLB_
 AssemHandshake,0,I,1,3,inputLB_
@@ -201,8 +198,7 @@ Feeder1_2In2Out_Cylinder_SetIn,0,O,3,6,cylinderCTRL_
 Feeder1_2In2Out_Cylinder_SetOut,0,O,3,7,cylinderCTRL_
 Feeder2_2In2Out_Cylinder_SetIn,0,O,3,4,cylinderCTRL_
 Feeder2_2In2Out_Cylinder_SetOut,0,O,3,5,cylinderCTRL_
-
-</xaiArtifact>
+```
 
 ### 移除的內容說明
 - **GUI移除**：
