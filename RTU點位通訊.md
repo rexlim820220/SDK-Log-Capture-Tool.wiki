@@ -28,7 +28,7 @@
     </h3>
     <p>這個方法可以讀設備的數值，例如壓力、溫度、狀態等。</p>
     <pre>
-							<code class="language-csharp">ReadHoldingRegisters(slaveAddr, registerAddr, valueCount)
+<code class="language-csharp">ReadHoldingRegisters(slaveAddr, registerAddr, valueCount)
 </code>
 						</pre>
     <ul>
