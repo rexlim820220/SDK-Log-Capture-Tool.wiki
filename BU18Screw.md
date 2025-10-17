@@ -273,3 +273,75 @@ D:.
     [原始 SharedLibraries 結構未變]
 ```
 
+|嚴重性|程式碼|說明|專案|檔案|行|隱藏項目狀態|
+|------|------|----|----|----|--|------------|
+|錯誤|CS0102|類型 'ScrewForm' 已包含 'screwMachine' 的定義|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|19|作用中|
+|錯誤|CS0102|類型 'ScrewForm' 已包含 'screwResult' 的定義|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|20|作用中|
+|錯誤|CS0102|類型 'ScrewForm' 已包含 'screwResultColumns' 的定義|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|21|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'ScrewForm' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|22|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'ScrewForm_Load' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|58|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'AddAllTabs' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|79|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'UpdateMessage' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|89|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'UpdateScrewResultRow' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|109|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'UpdateScrewResult' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|137|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'ClearScrewResult' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|164|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'cmbVisionReceipe_SelectedIndexChanged' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|185|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'btnInitial_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|199|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'btnEnableRead_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|211|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'btnGetData_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|224|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'mtdViewButton1_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|240|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'btnReloadScrewInfo_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|265|作用中|
+|錯誤|CS0111|類型 'ScrewForm' 已定義了一個具有相同參數類型且名為 'button1_Click' 的成員|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|293|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|25|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|26|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|28|作用中|
+|錯誤|CS0229|'ScrewForm.screwResultColumns' 與 'ScrewForm.screwResultColumns' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|30|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|35|作用中|
+|錯誤|CS0229|'ScrewForm.screwResultColumns' 與 'ScrewForm.screwResultColumns' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|38|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|40|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|41|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|45|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|50|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|64|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|65|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|66|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|67|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|68|作用中|
+|錯誤|CS0229|'ScrewForm.screwResultColumns' 與 'ScrewForm.screwResultColumns' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|69|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|70|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|113|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|114|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|118|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|121|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|126|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|128|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|141|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|142|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|146|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|146|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|146|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|151|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|154|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|170|作用中|
+|錯誤|CS0229|'ScrewForm.screwResult' 與 'ScrewForm.screwResult' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|175|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|191|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|203|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|203|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|215|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|216|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|228|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|231|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|242|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|243|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|247|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|249|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|260|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|274|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|283|作用中|
+|錯誤|CS0229|'ScrewForm.screwMachine' 與 'ScrewForm.screwMachine' 之間模稜兩可|BU18Screw|D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.cs|295|作用中|
+|錯誤|CS0121|以下方法或屬性之間的呼叫模稜兩可: 'ScrewForm.button1_Click(object, EventArgs)' 和 'ScrewForm.button1_Click(object, EventArgs)'|BU18Screw	D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.Designer.cs	217|作用中|
+|錯誤|CS0121|以下方法或屬性之間的呼叫模稜兩可: 'ScrewForm.mtdViewButton1_Click(object, EventArgs)' 和 'ScrewForm.mtdViewButton1_Click(object, EventArgs)'|BU18Screw	D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.Designer.cs	262|作用中|
+|錯誤|CS0121|以下方法或屬性之間的呼叫模稜兩可: 'ScrewForm.cmbVisionReceipe_SelectedIndexChanged(object, EventArgs)' 和 'ScrewForm.cmbVisionReceipe_SelectedIndexChanged(object, EventArgs)'|BU18Screw	D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.Designer.cs	283|作用中|
+|錯誤|CS0121|以下方法或屬性之間的呼叫模稜兩可: 'ScrewForm.btnReloadScrewInfo_Click(object, EventArgs)' 和 'ScrewForm.btnReloadScrewInfo_Click(object, EventArgs)'|BU18Screw	D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.Designer.cs	1397|作用中|
+|錯誤|CS0121|以下方法或屬性之間的呼叫模稜兩可: 'ScrewForm.ScrewForm_Load(object, EventArgs)' 和 'ScrewForm.ScrewForm_Load(object, EventArgs)'|BU18Screw	D:\Source_code\BU18Screw\BU18Screw\UI\ScrewForm.Designer.cs	1406|作用中|
+
