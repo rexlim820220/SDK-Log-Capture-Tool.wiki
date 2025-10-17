@@ -13,7 +13,14 @@
     <p>在 Modbus RTU 通訊裡，設備的參數（像是壓力值、溫度、狀態等）都會被放在一個個「資料格子」裡，每個格子都有一個 <strong>地址（Register Address）</strong>，我們俗稱「點位」。 </p>
     <p>
       <strong>你要先問供應商或翻說明書，拿到這些資訊，例如：</strong>
-    </p> 功能/參數 | Register Address | 說明 -- | -- | -- 壓力值 | 0x0001 | 目前壓力 設備狀態 | 0x0002 | 1=OK, 2=Alarm 溫度 | 0x0003 | 攝氏溫度 x 10
+    </p> 
+
+         功能/參數 | Register Address | 說明 
+         -- | -- | -- 
+         壓力值 | 0x0001 | 目前壓力
+         設備狀態 | 0x0002 | 1=OK, 2=Alarm 
+         溫度 | 0x0003 | 攝氏溫度 x 10
+
     <hr>
     <h2>🛠️ 那這隻 API 可以做什麼？</h2>
     <p>你這份 code 是一個 Modbus RTU 的 C# 通訊類別，裡面提供了 <strong>3 種常用功能的封裝</strong>： </p>
