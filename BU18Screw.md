@@ -141,3 +141,6 @@ git add BU18Screw/BU18Screw/ScrewForm.cs
 git add BU18Screw_Para/Para/IOTable.csv
 git commit -m "feat(ui): Adjust ScrewForm UI for better alignment and update IOTable configuration"
 ```
+
+[Strcture.log](https://github.com/user-attachments/files/22961603/Strcture.log)
+
