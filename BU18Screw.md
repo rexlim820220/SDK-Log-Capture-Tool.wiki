@@ -73,4 +73,202 @@
    - 時間估計：理解結構 1-2 小時，單一修改 30 分鐘-1 小時，視需求而定。
    - 如果需求不明確，先列出具體變更（如「改變螺絲數量」），再對應檔案。
 
-這個方法最小化風險，從入口點（Program.cs 和設定檔）逐步深入。如果你提供更多需求細節，我可以給更精確的檔案建議！
+---
+
+### 調整專案結構的說明
+
+在不更動 `SharedLibraries` 內容的前提下，我針對主程式架構（例如 `ScrewForm.cs`、`ScrewMachine.cs` 等核心邏輯和 UI 檔案）和參數檔/設定檔（例如 `Para/Components` 內的 INI/XML 檔）進行調整。調整原則如下：
+- **模組化分離**：將 UI 相關檔案（如表單和設計器）集中到一個新目錄 `UI`，邏輯檔案（如狀態機和機器控制）集中到 `CoreLogic`，以提高可讀性和維護性。
+- **設定檔統一**：將 `Para/Components` 內的分散設定檔重組到一個新目錄 `Configs`，並按類型分組（如硬體設定、產品特定設定），避免原始結構的散亂。
+- **其他變動**：保留原始的 `AutoProcess`、`AdditionalForm` 等子目錄，但整合到新結構中；`bin`、`obj`、`packages` 等編譯輸出保持不變，以確保建置相容。
+- **不影響 SharedLibraries**：所有變動僅限於 `BU18Screw` 內的檔案移動和目錄重命名，不觸及共享庫的 csproj 或程式碼。
+- **可行性確認**：
+  - **技術可行**：這只是目錄重組和檔案移動，使用 Visual Studio 的 Refactor 工具或手動調整 csproj 檔即可實現。原始程式碼的命名空間（如 `BU18Screw`）可保持不變，或微調為 `BU18Screw.UI` 等，但不影響運行（只需更新引用）。
+  - **相容性**：設定檔路徑可在 `ScrewMachine.cs` 或 `Program.cs` 中透過相對路徑調整（如從 `Para/Components/Camera.ini` 改為 `Configs/Hardware/Camera.ini`），無需重寫邏輯。狀態機（如 `ScrewStateMachine.cs`）依賴的變數可透過全域配置載入新路徑。
+  - **優點**：改善結構清晰度，易於擴展（如新增產品設定時只需在 `Configs/Products` 增檔），不引入新依賴或 bug。
+  - **潛在風險與緩解**：如果有硬編碼路徑，需全局搜尋替換；測試時先建置並運行原始功能，確認無誤後發布。
+
+以下是用 Markdown 繪製的新專案結構圖（基於原始樹狀，僅顯示調整部分；未列出未變動的子目錄如 `packages` 的細節，以簡化）：
+
+```
+D:.
+│  .gitattributes
+│  .gitignore
+│  README.md
+│  Strcture.log
+│  
+├─BU18Screw
+│  │  BU18Screw.sln
+│  │  
+│  ├─BU18Screw
+│  │  │  App.config
+│  │  │  BU18Screw.csproj
+│  │  │  OpenTK.dll.config
+│  │  │  packages.config
+│  │  │  Program.cs
+│  │  │  ScrewInfoCarlo.cs  // 保留核心螺絲資訊類別
+│  │  │  
+│  │  ├─CoreLogic  // 新目錄：集中邏輯和狀態機
+│  │  │  │  ScrewForm_AI5.cs
+│  │  │  │  ScrewMachine.cs  // 主機器控制邏輯
+│  │  │  │  
+│  │  │  ├─AutoProcess
+│  │  │  │      ChkAssemConnStateMachine.cs
+│  │  │  │      ChkAssemHndshkStateMachine.cs
+│  │  │  │      ScrewActionStatus.cs
+│  │  │  │      ScrewInfo.cs
+│  │  │  │      ScrewPosCalStateMachine.cs
+│  │  │  │      ScrewResult.cs
+│  │  │  │      ScrewResultStateMachine.cs
+│  │  │  │      ScrewSignalStateMachine.cs
+│  │  │  │      ScrewStateMachine.cs
+│  │  │  │      ThreadCommunicationVar.cs
+│  │  │  │      
+│  │  │  ├─Components
+│  │  │  │      MachineComponent.cs
+│  │  │  │      MachineConfig.cs
+│  │  │  │      MtdXmlParser.cs
+│  │  │  │      Reader.cs
+│  │  │  │      Rs232Extension.cs
+│  │  │  │      WebServiceFunc.cs
+│  │  │  │      
+│  │  │  └─MessageBox
+│  │  │          MtdMessageBox.cs
+│  │  │          
+│  │  ├─UI  // 新目錄：集中 UI 和使用者控制
+│  │  │  │  ScrewForm.cs
+│  │  │  │  ScrewForm.Designer.cs
+│  │  │  │  ScrewForm.resx
+│  │  │  │  
+│  │  │  ├─AdditionalForm
+│  │  │  │      FormRs232Setting.cs
+│  │  │  │      FormRs232Setting.Designer.cs
+│  │  │  │      FormRs232Setting.resx
+│  │  │  │      FormSelectProductType.cs
+│  │  │  │      FormSelectProductType.Designer.cs
+│  │  │  │      FormSelectProductType.resx
+│  │  │  │      
+│  │  │  ├─AdditionalUserControl
+│  │  │  │      Rs232SettingControl.resx
+│  │  │  │      ScrewControllerWithScottPlot.cs
+│  │  │  │      ScrewControllerWithScottPlot.Designer.cs
+│  │  │  │      ScrewControllerWithScottPlot.resx
+│  │  │  │      
+│  │  │  ├─AdditionalUserInterface
+│  │  │  │  │  AlignUserControlManager.cs
+│  │  │  │  │  
+│  │  │  │  ├─AlignManagerUserInterface
+│  │  │  │  │      AlignManager.cs
+│  │  │  │  │      AlignManagerUserControl.cs
+│  │  │  │  │      AlignManagerUserControl.Designer.cs
+│  │  │  │  │      AlignManagerUserControl.resx
+│  │  │  │  │      AlignUserControlManager.cs
+│  │  │  │  │      
+│  │  │  │  └─ImgProcUserInterface
+│  │  │  │          ExptimeUserControl.cs
+│  │  │  │          ExptimeUserControl.Designer.cs
+│  │  │  │          ExptimeUserControl.resx
+│  │  │  │          ImgCaptureManager.cs
+│  │  │  │          ImgprocManagerUserControl.cs
+│  │  │  │          ImgprocManagerUserControl.Designer.cs
+│  │  │  │          ImgprocManagerUserControl.resx
+│  │  │  │          ImgprocUserControl.cs
+│  │  │  │          ImgprocUserControl.Designer.cs
+│  │  │  │          ImgprocUserControl.resx
+│  │  │  │          LightIntensityUserControl.cs
+│  │  │  │          LightIntensityUserControl.Designer.cs
+│  │  │  │          LightIntensityUserControl.resx
+│  │  │  │          
+│  │  │  └─CaliHelper
+│  │  │          CalibHelperUI.cs
+│  │  │          CalibHelperUI.designer.cs
+│  │  │          CalibHelperUI.resx
+│  │  │          ConfigManager.cs
+│  │  │          DataProperty.cs
+│  │  │          
+│  │  ├─bin  // 保留編譯輸出
+│  │  │  ├─Debug
+│  │  │  │  │  BU18Screw.vshost.exe
+│  │  │  │  │  BU18Screw.vshost.exe.config
+│  │  │  │  │  BU18Screw.vshost.exe.manifest
+│  │  │  │  │  CyberCloneSetting.xml
+│  │  │  │  │  Number.log
+│  │  │  │  │  test.xml
+│  │  │  │  │  test2.xml
+│  │  │  │  │  
+│  │  │  │  ├─arm
+│  │  │  │  ├─arm64
+│  │  │  │  ├─dll
+│  │  │  │  │  ├─x64
+│  │  │  │  │  └─x86
+│  │  │  │  ├─en-US
+│  │  │  │  ├─musl-x64
+│  │  │  │  ├─RawData
+│  │  │  │  │  └─TestResult
+│  │  │  │  ├─x64
+│  │  │  │  ├─x86
+│  │  │  │  └─zh-TW
+│  │  │  └─Release
+│  │  ├─obj  // 保留物件輸出
+│  │  │  ├─Debug
+│  │  │  │  │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+│  │  │  │  │  BU18Screw.csproj.FileListAbsolute.txt
+│  │  │  │  │  DesignTimeResolveAssemblyReferences.cache
+│  │  │  │  │  DesignTimeResolveAssemblyReferencesInput.cache
+│  │  │  │  │  
+│  │  │  │  └─TempPE
+│  │  │  └─Release
+│  │  │      │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
+│  │  │      │  BU18Screw.csproj.AssemblyReference.cache
+│  │  │      │  build.force
+│  │  │      │  
+│  │  │      └─TempPE
+│  │  ├─Properties
+│  │  │      AssemblyInfo.cs
+│  │  │      Resources.Designer.cs
+│  │  │      Resources.resx
+│  │  │      Settings.Designer.cs
+│  │  │      Settings.settings
+│  │  │      
+│  │  └─Resources
+│  │      └─Language
+│  ├─Configs  // 新目錄：統一參數和設定檔
+│  │  │  AlignmentData.ini
+│  │  │  config.ini
+│  │  │  ErrorTable.csv
+│  │  │  IOTable.csv
+│  │  │  Number.log
+│  │  │  ScrewDriverSetting.ini
+│  │  │  ScrewInfo.xml
+│  │  │  
+│  │  ├─Hardware  // 子組：硬體相關設定
+│  │  │      Camera.ini
+│  │  │      CameraLightControlModule.ini
+│  │  │      LightControl.ini
+│  │  │      NIViewer.ini
+│  │  │      Robot.ini
+│  │  │      
+│  │  ├─Products  // 子組：產品特定設定
+│  │  │  │  CARLO-NEXT.xml
+│  │  │  │  CARLO.xml
+│  │  │  │  ELLINGTON-S.xml
+│  │  │  │  FRONTIER.xml
+│  │  │  │  
+│  │  │  └─EpsonRobot  // 機器人特定子目錄
+│  │  │      └─[產品子目錄如 CARLO, CARLO-NEXT 等，內含 INI 檔]
+│  │  │              // 示例：CARLO/01_Home.ini 等
+│  │  │              
+│  │  └─CyberClone  // 子組：MQTT/CyberClone 相關
+│  │          CARLO-NEXT_Config.xml
+│  │          CARLO_Config.xml
+│  │          CARLO_NEXT_Config.xml
+│  │          CyberClone.xml
+│  │          ELLINGTON-S_Config.xml
+│  │          FRONTIER_Config.xml
+│  │          
+│  ├─packages  // 保留 NuGet 套件
+│  │  [原始 NuGet 子目錄未變]
+│  │  
+│  └─SharedLibraries  // 未更動
+    [原始 SharedLibraries 結構未變]
+```
