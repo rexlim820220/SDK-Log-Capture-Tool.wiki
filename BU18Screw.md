@@ -162,3 +162,4 @@ git commit -m "feat(ui): Adjust ScrewForm UI for better alignment and update IOT
 
 以上資料將作為 SDK 測試工具優化的重要依據，敬請協助配合，確保專案順利推進。
 
+目前我們正確認氮氣填充機在 RS485 通訊介面上所採用的協定格式。若設備使用的是 Modbus RTU，我們將可依照標準 register map 進行資料讀取與解析，並快速整合至 SDK 測試工具中
