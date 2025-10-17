@@ -14,6 +14,8 @@
     <p>
       <strong>你要先問供應商或翻說明書，拿到這些資訊，例如：</strong>
     </p> 
+  </body>
+</html>
 
          功能/參數 | Register Address | 說明 
          -- | -- | -- 
@@ -21,7 +23,9 @@
          設備狀態 | 0x0002 | 1=OK, 2=Alarm 
          溫度 | 0x0003 | 攝氏溫度 x 10
 
-    <hr>
+<html>
+  <head></head>
+  <body> 
     <h2>🛠️ 那這隻 API 可以做什麼？</h2>
     <p>你這份 code 是一個 Modbus RTU 的 C# 通訊類別，裡面提供了 <strong>3 種常用功能的封裝</strong>： </p>
     <hr>
