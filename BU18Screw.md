@@ -142,5 +142,23 @@ git add BU18Screw_Para/Para/IOTable.csv
 git commit -m "feat(ui): Adjust ScrewForm UI for better alignment and update IOTable configuration"
 ```
 
+以下是更精簡的版本：
 
-https://nsgi168.nanshangeneral.com.tw/marketing/csvConvPdfDL.aspx?type=CLM084&fileName=2619615_202409054.pdf
+---
+
+為了提升檢測儀器SDK測試工具在通訊模組的整合效果，我們已規劃相關架構調整以增進系統穩定性和操作效率。
+
+氮氣填充機方面，初步決定優先採用 RS485 Modbus 通訊方式直接讀取壓力值，前提是設備支援自動輸出，否則將保留手動輸入機制。以太網通訊為未來擴充選項，視設備支援情況而定。
+
+恆溫水槽則規劃由 GUI 獨立實現計時邏輯，透過 RS485 介面（若支援）或手動輸入溫度值，確保測試流程的自主性與穩定性。
+
+後續步驟將包括調整 GUI 架構，新增 Modbus 連接選項，並測試 log 擷取與 SFIS 上傳功能，確保通訊順暢。
+
+此外，請協助聯繫氮氣填充機（SX-D206）與恆溫水槽供應商，並提供以下技術資料：
+
+1. 氮氣填充機 RS485 Modbus 通訊手冊，包含 register map、壓力讀取功能與指令集。
+2. RS485 埠物理位置與 pinout 圖。
+3. 若支援以太網通訊，提供 RJ45 接口的 IP 設定範圍與 TCP/IP 協議細節。
+
+以上資料將作為 SDK 測試工具優化的重要依據，敬請協助配合，確保專案順利推進。
+
