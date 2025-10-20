@@ -185,238 +185,44 @@
 
 ---
 
-以下是BU18的精簡版專案目錄，請一樣提供程式進入點與呼叫路徑的mermaid workflow:
+### Mermaid Workflow for BU18Screw Project
 
+Below is the Mermaid flowchart representing the program entry point and the call sequence for the `BU18Screw` project, inferred from the provided project structure. The workflow traces the main execution path, interactions with core components, state machines, UI elements, and external configuration files.
+
+```mermaid
+flowchart TD
+    A[Program.cs: Main()] -->|Launch Form| B[UI/ScrewForm.cs + CoreLogic/ScrewForm_AI5.cs: Initialize Form]
+    B -->|Load Config| C[CoreLogic/Components/MachineConfig.cs: Load config.ini, IOTable.csv, etc.]
+    B -->|Initialize Machine| D[CoreLogic/ScrewMachine.cs: Setup Machine Components]
+    D -->|Setup IO| E[CoreLogic/Components/MachineComponent.cs: Handle IO Operations]
+    D -->|Start Threads| F[CoreLogic/AutoProcess/ThreadCommunicationVar.cs: Manage Communication]
+    F -->|Execute State Machines| G[CoreLogic/AutoProcess/*.cs: State Machines]
+    G -->|ChkAssemConnStateMachine.cs| H1[Check Assembly Connection]
+    G -->|ChkAssemHndshkStateMachine.cs| H2[Handle Handshake]
+    G -->|ScrewPosCalStateMachine.cs| H3[Calculate Screw Positions]
+    G -->|ScrewResultStateMachine.cs| H4[Process Screw Results]
+    G -->|ScrewSignalStateMachine.cs| H5[Manage Signals]
+    G -->|ScrewStateMachine.cs| H6[Control Screw Operations]
+    D -->|Load Vision Data| I[ImgCaptureManager_CameraInHand/*.ini: Image Processing Config]
+    I -->|Use Templates| J[ImgCaptureManager_CameraInHand/*/ImgTemplate/*.bmp: Pattern Matching]
+    D -->|Parse XML| K[CoreLogic/Components/MtdXmlParser.cs: Parse ScrewInfo.xml, etc.]
+    B -->|Show Additional UI| L[UI/AdditionalForm/*.cs: Rs232Setting, ProductType]
+    B -->|Render User Controls| M[UI/AdditionalUserControl/ScrewControllerWithScottPlot.cs: Plotting]
+    B -->|Handle Alignment| N[UI/AdditionalUserInterface/AlignManagerUserInterface/*.cs: Alignment UI]
+    B -->|Image Processing| O[UI/AdditionalUserInterface/ImgProcUserInterface/*.cs: Image Controls]
+    B -->|Calibration| P[UI/CaliHelper/CalibHelperUI.cs: Calibration UI]
+    C -->|Load Parameters| Q[BU18Screw_Para/*.ini, *.csv, *.xml: Config and Data Files]
 ```
-D:.
-│  .gitattributes
-│  .gitignore
-│  README.md
-│
-├─BU18Screw
-│  │  BU18Screw.sln
-│  │
-│  ├─BU18Screw
-│  │  │  App.config
-│  │  │  BU18Screw.csproj
-│  │  │  OpenTK.dll.config
-│  │  │  packages.config
-│  │  │  Program.cs
-│  │  │  ScrewInfoCarlo.cs
-│  │  ├─CoreLogic
-│  │  │  │  ScrewForm_AI5.cs
-│  │  │  │  ScrewMachine.cs
-│  │  │  │
-│  │  │  ├─AutoProcess
-│  │  │  │      ChkAssemConnStateMachine.cs
-│  │  │  │      ChkAssemHndshkStateMachine.cs
-│  │  │  │      ScrewActionStatus.cs
-│  │  │  │      ScrewInfo.cs
-│  │  │  │      ScrewPosCalStateMachine.cs
-│  │  │  │      ScrewResult.cs
-│  │  │  │      ScrewResultStateMachine.cs
-│  │  │  │      ScrewSignalStateMachine.cs
-│  │  │  │      ScrewStateMachine.cs
-│  │  │  │      ThreadCommunicationVar.cs
-│  │  │  │
-│  │  │  ├─Components
-│  │  │  │      MachineComponent.cs
-│  │  │  │      MachineConfig.cs
-│  │  │  │      MtdXmlParser.cs
-│  │  │  │      Reader.cs
-│  │  │  │      Rs232Extension.cs
-│  │  │  │      WebServiceFunc.cs
-│  │  │  │
-│  │  │  └─MessageBox
-│  │  │          MtdMessageBox.cs
-│  │  └─UI
-│  │      │  ScrewForm.cs
-│  │      │  ScrewForm.Designer.cs
-│  │      │  ScrewForm.resx
-│  │      │
-│  │      ├─AdditionalForm
-│  │      │      FormRs232Setting.cs
-│  │      │      FormRs232Setting.Designer.cs
-│  │      │      FormRs232Setting.resx
-│  │      │      FormSelectProductType.cs
-│  │      │      FormSelectProductType.Designer.cs
-│  │      │      FormSelectProductType.resx
-│  │      │
-│  │      ├─AdditionalUserControl
-│  │      │      Rs232SettingControl.resx
-│  │      │      ScrewControllerWithScottPlot.cs
-│  │      │      ScrewControllerWithScottPlot.Designer.cs
-│  │      │      ScrewControllerWithScottPlot.resx
-│  │      │
-│  │      ├─AdditionalUserInterface
-│  │      │  │  AlignUserControlManager.cs
-│  │      │  │
-│  │      │  ├─AlignManagerUserInterface
-│  │      │  │      AlignManager.cs
-│  │      │  │      AlignManagerUserControl.cs
-│  │      │  │      AlignManagerUserControl.Designer.cs
-│  │      │  │      AlignManagerUserControl.resx
-│  │      │  │      AlignUserControlManager.cs
-│  │      │  │
-│  │      │  └─ImgProcUserInterface
-│  │      │          ExptimeUserControl.cs
-│  │      │          ExptimeUserControl.Designer.cs
-│  │      │          ExptimeUserControl.resx
-│  │      │          ImgCaptureManager.cs
-│  │      │          ImgprocManagerUserControl.cs
-│  │      │          ImgprocManagerUserControl.Designer.cs
-│  │      │          ImgprocManagerUserControl.resx
-│  │      │          ImgprocUserControl.cs
-│  │      │          ImgprocUserControl.Designer.cs
-│  │      │          ImgprocUserControl.resx
-│  │      │          LightIntensityUserControl.cs
-│  │      │          LightIntensityUserControl.Designer.cs
-│  │      │          LightIntensityUserControl.resx
-│  │      │
-│  │      └─CaliHelper
-│  │              CalibHelperUI.cs
-│  │              CalibHelperUI.designer.cs
-│  │              CalibHelperUI.resx
-│  │              ConfigManager.cs
-│  │              DataProperty.cs
-│  │
-│  └─SharedLibraries
-│      │  MtdSharedLibraries.sln
-│      │  MtdSharedLibraries.vssscc
-└─BU18Screw_Para
-    ├─AlignmentPara
-    │  └─CameraInHand
-    │          AlignmentFeatures_ScrewAlignment.csv
-    │          HandEyeCalib_ScrewAlignment.ini
-    │          ImgProcSessionBuilder.ini
-    │          ImgProcSessionParameter.ini
-    │          ScrewAlignment.ini
-    │          ToolOffset_ScrewAlignment.csv
-    │
-    ├─CalibHelperPara
-    │      CARLO-NEXT.xml
-    │      CARLO.xml
-    │      ELLINGTON-S.xml
-    │      FRONTIER.xml
-    │
-    ├─CyberClone
-    │      CARLO-NEXT_Config.xml
-    │      CARLO_Config.xml
-    │      CARLO_NEXT_Config.xml
-    │      CyberClone.xml
-    │      ELLINGTON-S_Config.xml
-    │      FRONTIER_Config.xml
-    │
-    ├─ImgCaptureManager_CameraInHand
-    │  │  CaptureImageSetting.ini
-    │  │
-    │  ├─CARLO
-    │  │  ├─ColdPlate_Screw
-    │  │  │  │  ImageProcessParaConfig.ini
-    │  │  │  │  ImageProcessSessionConfig.ini
-    │  │  │  │
-    │  │  │  └─ImgTemplate
-    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │  │          FRONTIER_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │  │
-    │  │  ├─MB_Screw
-    │  │  │  │  ImageProcessParaConfig.ini
-    │  │  │  │  ImageProcessSessionConfig.ini
-    │  │  │  │
-    │  │  │  └─ImgTemplate
-    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template(1).bmp
-    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │  │
-    │  │  ├─PowerBD_Screw_1_1
-    │  │  │  │  ImageProcessParaConfig.ini
-    │  │  │  │  ImageProcessSessionConfig.ini
-    │  │  │  │
-    │  │  │  └─ImgTemplate
-    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │  │
-    │  │  ├─PowerBD_Screw_1_2
-    │  │  │  │  ImageProcessParaConfig.ini
-    │  │  │  │  ImageProcessSessionConfig.ini
-    │  │  │  │
-    │  │  │  └─Template
-    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │  │
-    │  │  └─PowerBD_Screw_2_1
-    │  │      │  ImageProcessParaConfig.ini
-    │  │      │  ImageProcessSessionConfig.ini
-    │  │      │
-    │  │      └─ImgTemplate
-    │  │              CARLO_MultiPatternMatch_MultiMatch_Template.bmp
-    │  │
-    │  ├─CARLO-NEXT
-    │  │  └─MB_Screw
-    │  │      │
-    │  │      └─ImgTemplate
-    │  │
-    │  ├─ELLINGTON-S
-    │  │  └─EllingMB
-    │  │      │  ImageProcessParaConfig.ini
-    │  │      │  ImageProcessSessionConfig.ini
-    │  │      │
-    │  │      └─ImgTemplate
-    │  │
-    │  └─FRONTIER
-    │      ├─FeatureMark
-    │      │      ImageProcessParaConfig.ini
-    │      │      ImageProcessSessionConfig.ini
-    │      │
-    │      ├─MB
-    │      │  │  ImageProcessParaConfig.ini
-    │      │  │  ImageProcessSessionConfig.ini
-    │      │  │
-    │      │  └─ImgTemplate
-    │      │
-    │      └─PowerBD
-    │          │  ImageProcessParaConfig.ini
-    │          │  ImageProcessSessionConfig.ini
-    │          │
-    │          └─ImgTemplate
-    │
-    ├─Para
-    │  │  AlignmentData.ini
-    │  │  config.ini
-    │  │  ErrorTable.csv
-    │  │  IOTable.csv
-    │  │  Number.log
-    │  │  ScrewDriverSetting.ini
-    │  │  ScrewInfo.xml
-    │  │
-    │  ├─Components
-    │  │      Camera.ini
-    │  │      CameraLightControlModule.ini
-    │  │      LightControl.ini
-    │  │      NIViewer.ini
-    │  │      Robot.ini
-    │  │
-    │  └─EpsonRobot
-    │      │  CARLO-NEXT.xml
-    │      │  CARLO.xml
-    │      │  ELLINGTON-S.xml
-    │      │  FRONTIER.xml
-    │      │
-    │      ├─Backup
-    │      │  ├─CARLO
-    │      │  │
-    │      │  ├─CARLO-NEXT
-    │      │  │
-    │      │  ├─ELLINGTON-S
-    │      │  │
-    │      │  └─FRONTIER
-    │      │
-    │      ├─CARLO
-    │      │
-    │      ├─CARLO-NEXT
-    │      │
-    │      ├─ELLINGTON-S
-    │      │
-    │      └─FRONTIER
-    │
-    └─RawData
-        └─Log
-                    
-```
+
+### Explanation of Workflow
+1. **Entry Point**: The program starts at `Program.cs` with the `Main()` method, which launches the main form defined in `ScrewForm.cs` and `ScrewForm_AI5.cs` (likely a partial class).
+2. **Configuration Loading**: `MachineConfig.cs` loads configuration files like `config.ini`, `IOTable.csv`, and others from `BU18Screw_Para`.
+3. **Machine Initialization**: `ScrewMachine.cs` initializes the machine, setting up IO operations via `MachineComponent.cs` and communication threads via `ThreadCommunicationVar.cs`.
+4. **State Machines**: Various state machines in `CoreLogic/AutoProcess` handle specific tasks like assembly connection, handshake, screw position calculation, and result processing.
+5. **Vision and Image Processing**: The `ImgCaptureManager_CameraInHand` directory provides `.ini` files for image processing sessions and `.bmp` templates for pattern matching, used by vision-related components.
+6. **XML Parsing**: `MtdXmlParser.cs` processes XML files like `ScrewInfo.xml` for screw-related data.
+7. **UI Components**: Additional forms (`FormRs232Setting.cs`, `FormSelectProductType.cs`), user controls (`ScrewControllerWithScottPlot.cs`), alignment UI (`AlignManagerUserInterface`), and image processing UI (`ImgProcUserInterface`) are loaded as needed.
+8. **Calibration**: `CalibHelperUI.cs` and related files handle calibration tasks, using configurations from `CalibHelperPara` and `EpsonRobot`.
+9. **External Files**: Configuration files (`.ini`, `.csv`, `.xml`) and image templates (`.bmp`) in `BU18Screw_Para` are loaded to support machine operations, vision processing, and calibration.
+
+This workflow reflects the modular structure of the project, with clear separation of UI, core logic, state machines, and external configurations.
