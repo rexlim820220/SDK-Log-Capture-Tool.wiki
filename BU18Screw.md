@@ -191,7 +191,7 @@ Below is the Mermaid flowchart representing the program entry point and the call
 
 ```mermaid
 flowchart TD
-    A[Program.cs: Main()] -->|Launch Form| B[UI/ScrewForm.cs + CoreLogic/ScrewForm_AI5.cs: Initialize Form]
+    A[Program.cs: Main] -->|Launch Form| B[UI/ScrewForm.cs + CoreLogic/ScrewForm_AI5.cs: Initialize Form]
     B -->|Load Config| C[CoreLogic/Components/MachineConfig.cs: Load config.ini, IOTable.csv, etc.]
     B -->|Initialize Machine| D[CoreLogic/ScrewMachine.cs: Setup Machine Components]
     D -->|Setup IO| E[CoreLogic/Components/MachineComponent.cs: Handle IO Operations]
