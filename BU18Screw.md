@@ -203,26 +203,21 @@ flowchart TD
     G -->|ScrewResultStateMachine.cs| H4[Process Screw Results]
     G -->|ScrewSignalStateMachine.cs| H5[Manage Signals]
     G -->|ScrewStateMachine.cs| H6[Control Screw Operations]
-    D -->|Load Vision Data| I[ImgCaptureManager_CameraInHand/*.ini: Image Processing Config]
-    I -->|Use Templates| J[ImgCaptureManager_CameraInHand/*/ImgTemplate/*.bmp: Pattern Matching]
     D -->|Parse XML| K[CoreLogic/Components/MtdXmlParser.cs: Parse ScrewInfo.xml, etc.]
     B -->|Show Additional UI| L[UI/AdditionalForm/*.cs: Rs232Setting, ProductType]
-    B -->|Render User Controls| M[UI/AdditionalUserControl/ScrewControllerWithScottPlot.cs: Plotting]
-    B -->|Handle Alignment| N[UI/AdditionalUserInterface/AlignManagerUserInterface/*.cs: Alignment UI]
-    B -->|Image Processing| O[UI/AdditionalUserInterface/ImgProcUserInterface/*.cs: Image Controls]
-    B -->|Calibration| P[UI/CaliHelper/CalibHelperUI.cs: Calibration UI]
     C -->|Load Parameters| Q[BU18Screw_Para/*.ini, *.csv, *.xml: Config and Data Files]
 ```
 
-### Explanation of Workflow
-1. **Entry Point**: The program starts at `Program.cs` with the `Main()` method, which launches the main form defined in `ScrewForm.cs` and `ScrewForm_AI5.cs` (likely a partial class).
-2. **Configuration Loading**: `MachineConfig.cs` loads configuration files like `config.ini`, `IOTable.csv`, and others from `BU18Screw_Para`.
-3. **Machine Initialization**: `ScrewMachine.cs` initializes the machine, setting up IO operations via `MachineComponent.cs` and communication threads via `ThreadCommunicationVar.cs`.
-4. **State Machines**: Various state machines in `CoreLogic/AutoProcess` handle specific tasks like assembly connection, handshake, screw position calculation, and result processing.
-5. **Vision and Image Processing**: The `ImgCaptureManager_CameraInHand` directory provides `.ini` files for image processing sessions and `.bmp` templates for pattern matching, used by vision-related components.
-6. **XML Parsing**: `MtdXmlParser.cs` processes XML files like `ScrewInfo.xml` for screw-related data.
-7. **UI Components**: Additional forms (`FormRs232Setting.cs`, `FormSelectProductType.cs`), user controls (`ScrewControllerWithScottPlot.cs`), alignment UI (`AlignManagerUserInterface`), and image processing UI (`ImgProcUserInterface`) are loaded as needed.
-8. **Calibration**: `CalibHelperUI.cs` and related files handle calibration tasks, using configurations from `CalibHelperPara` and `EpsonRobot`.
-9. **External Files**: Configuration files (`.ini`, `.csv`, `.xml`) and image templates (`.bmp`) in `BU18Screw_Para` are loaded to support machine operations, vision processing, and calibration.
-
-This workflow reflects the modular structure of the project, with clear separation of UI, core logic, state machines, and external configurations.
+我在以上的專案中，只是修改了`BU18Screw/UI/ScrewForm.Designer.cs`並且重新建置，就會發現很多SharedLibraries裡面的dll一同被修改:
+```
+        modified:   BU18Screw/BU18Screw/BU18Screw.csproj
+        modified:   BU18Screw/BU18Screw/UI/ScrewForm.Designer.cs
+        modified:   BU18Screw/SharedLibraries/MtdEditor.Library.VisionAlignment/bin/Debug/MtdVisionAlignment.dll
+        modified:   BU18Screw/SharedLibraries/RobotMath/bin/Debug/RobotMath.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcomponent/bin/Debug/MtdComponent.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdcv/bin/Debug/MtdCV.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdframework/bin/Debug/MtdFramework.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-mtdstatemachine/bin/Debug/MtdStateMachine.dll
+        modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/RobotUiLibrary.dll
+```
+但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
