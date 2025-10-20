@@ -185,216 +185,114 @@
 
 ---
 
+```mermaid
+flowchart TD
+    A[Program.cs: Main()] -->|Launch Form| B[TY_AXM25Form.cs: Initialize Form]
+    B -->|Load Config| C[MachineConfig.cs: Load from config.ini, IOTable.csv, etc.]
+    B -->|Initialize Machine| D[AXM25Machine.cs: Setup Machine Components]
+    D -->|Setup IO| E[MachineComponent.cs: Handle IO Operations]
+    D -->|Start Threads| F[ThreadCommunicationVar.cs / ThreadCommunicationControl.cs: Manage Communication]
+    F -->|Execute State Machines| G[StateMachine_Robot.cs: Control Robot Movements]
+    G -->|Interact with External DLLs| H[MtdCV.dll, NationalInstruments.Vision.dll, etc.: Vision and Alignment]
+    G -->|Handle Buzzer| I[StateMachine_Buzzer.cs: Alert Management]
+    H -->|Load Patterns/Images| J[ImgPattern/*.bmp: Pattern Matching Templates]
+    H -->|Process Sessions| K[ImageProcessSession/*.ini: Session Configurations]
+    C -->|Apply Components Config| L[Components/*.ini: Camera, Light, Robot Settings]
 ```
-D:\AXM\TY_AXM25_DOE
-├─TY_AXM25_DOE
-│  App.config
-│  AXM25Machine.cs
-│  Program.cs
-│  TY_AXM25Form.cs
-│  TY_AXM25Form.Designer.cs
-│  TY_AXM25Form.resx
-│  TY_AXM25_DOE.csproj
-│
-├─AutoProcess
-│  │  ThreadCommunicationControl.cs
-│  │  ThreadCommunicationControl.Designer.cs
-│  │  ThreadCommunicationControl.resx
-│  │  ThreadCommunicationVar.cs
-│  │
-│  └─StateMachine
-│          StateMachine_Buzzer.cs
-│          StateMachine_Robot.cs
-│
-├─bin
-│  └─Debug
-│      │  AdvMotAPI.dll
-│      │  AdvMotProject.dll
-│      │  AdvMotProject.pdb
-│      │  AMS.Profile.dll
-│      │  Automation.BDaq.dll
-│      │  Basler.Pylon.dll
-│      │  Communication.dll
-│      │  ErrorTable.csv
-│      │  IoControl.dll
-│      │  IoControl.dll.config
-│      │  IoControl.pdb
-│      │  Keyence.AutoID.SDK.dll
-│      │  libzbar-cil.dll
-│      │  MathNet.Numerics.dll
-│      │  MtdAlignment.dll
-│      │  MtdAlignment.dll.config
-│      │  MtdAlignment.pdb
-│      │  MtdComponent.dll
-│      │  MtdComponent.pdb
-│      │  MtdCV.dll
-│      │  MtdCV.dll.config
-│      │  MtdCV.pdb
-│      │  MtdFramework.dll
-│      │  MtdFramework.dll.config
-│      │  MtdFramework.pdb
-│      │  MtdLibrary.dll
-│      │  MtdLibrary.dll.config
-│      │  MtdLibrary.pdb
-│      │  MtdStateMachine.dll
-│      │  MtdStateMachine.dll.config
-│      │  MtdStateMachine.pdb
-│      │  MvCameraControl.Net.dll
-│      │  NationalInstruments.Common.dll
-│      │  NationalInstruments.Common.Native.dll
-│      │  NationalInstruments.NiLmClientDLL.dll
-│      │  NationalInstruments.Vision.Common.dll
-│      │  NationalInstruments.Vision.dll
-│      │  PylonC.NET.dll
-│      │  PylonC.NETSupportLibrary.dll
-│      │  RobotMath.dll
-│      │  RobotMath.pdb
-│      │  RobotUiLibrary.dll
-│      │  RobotUiLibrary.pdb
-│      │  TY_AXM25_DOE.exe
-│      │  TY_AXM25_DOE.exe.config
-│      │  TY_AXM25_DOE.pdb
-│      │  VncClientControlCommon.dll
-│      │  VncClientControlCommonLib.dll
-│      │
-│      ├─en-US
-│      │      MtdComponent.resources.dll
-│      │      MtdCV.resources.dll
-│      │      MtdFramework.resources.dll
-│      │      MtdStateMachine.resources.dll
-│      │      RobotUiLibrary.resources.dll
-│      │      TY_AXM25_DOE.resources.dll
-│      │
-│      ├─RawData
-│      │  ├─BigDataTestLog
-│      │  │      2025-10-09_17-42-50-40.log
-│      │  │
-│      │  ├─TestLog
-│      │  │      2025-10-09_17-42-50-40.log
-│      │  │
-│      │  └─TestResult
-│      └─zh-TW
-│              MtdComponent.resources.dll
-│              MtdCV.resources.dll
-│              MtdFramework.resources.dll
-│              MtdStateMachine.resources.dll
-│              RobotUiLibrary.resources.dll
-│              TY_AXM25_DOE.resources.dll
-│
-├─IO
-│      MachineComponent.cs
-│
-├─MachineConfig
-│      MachineConfig.cs
-│
-├─obj
-│  └─Debug
-│      │  .NETFramework,Version=v4.7.2.AssemblyAttributes.cs
-│      │  AutoProcess.ThreadCommunicationControl.resources
-│      │  DesignTimeResolveAssemblyReferences.cache
-│      │  DesignTimeResolveAssemblyReferencesInput.cache
-│      │  TY_AXM25_DOE.csproj.AssemblyReference.cache
-│      │  TY_AXM25_DOE.csproj.CopyComplete
-│      │  TY_AXM25_DOE.csproj.CoreCompileInputs.cache
-│      │  TY_AXM25_DOE.csproj.FileListAbsolute.txt
-│      │  TY_AXM25_DOE.csproj.GenerateResource.cache
-│      │  TY_AXM25_DOE.exe
-│      │  TY_AXM25_DOE.exe.config
-│      │  TY_AXM25_DOE.pdb
-│      │  TY_AXM25_DOE.Properties.Resources.resources
-│      │  TY_AXM25_DOE.Resources.Language.TY_AXM25Form.zh-TW.resources
-│      │  TY_AXM25_DOE.TY_AXM25Form.resources
-│      │
-│      ├─TempPE
-│      └─zh-TW
-│              TY_AXM25_DOE.resources.dll
-│
-├─Properties
-│      AssemblyInfo.cs
-│      Resources.Designer.cs
-│      Resources.resx
-│      Settings.Designer.cs
-│      Settings.settings
-│
-└─Resources
-│   └─Language
-│           TY_AXM25Form.zh-TW.resx
-└─SharedLibraries
-└─TY_AXM25_DOE.sln
-└─\TY_AXM25_DOE_Para\Para
-    │  config.ini
-    │  ErrorTable.csv
-    │  IOTable.csv
-    │  IOTable_Real.csv
-    │  VisionConfig.ini
-    │
-    ├─Components
-    │      Alignment_Sample.ini
-    │      CameraLightControlModule_Sample.ini
-    │      Camera_Sample.ini
-    │      ImageProcessSessionBuilder_Sample.ini
-    │      LightControl_Sample.ini
-    │      NIViewer_Sample.ini
-    │      Robot.ini
-    │
-    ├─Components_Real
-    │      Alignment.ini
-    │      Camera.ini
-    │      CameraLightControlModule.ini
-    │      ImageProcessSessionBuilder.ini
-    │      LightControl.ini
-    │      NIViewer.ini
-    │      Robot.ini
-    │
-    ├─ImageProcessSession
-    │      ImageProcessSessionInspect.ini
-    │      ImageProcessSessionLabelA.ini
-    │      ImageProcessSessionLabelA_Back.ini
-    │      ImageProcessSessionLabelB.ini
-    │      ImageProcessSessionLabelB_Back.ini
-    │      ImageProcessSessionLookUpA - 複製.ini
-    │      ImageProcessSessionLookUpA.ini
-    │      ImageProcessSessionLookUpB - 複製.ini
-    │      ImageProcessSessionLookUpB.ini
-    │      ImageProcessSessionLookUpB1128.ini
-    │
-    ├─ImgPattern
-    │  ├─Inspect
-    │  │      TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(2).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template.bmp
-    │  │
-    │  ├─Inspect2
-    │  │      TELabel_MultiPatternMatch_PatternM2_Template.bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template(1).bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template(2).bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template(3).bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template(4).bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template(5).bmp
-    │  │      TELabel_MultiPatternMatch_PM2_Template.bmp
-    │  │
-    │  ├─LabelA
-    │  │      TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template.bmp
-    │  │
-    │  ├─LabelB
-    │  │      TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(10).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(2).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(3).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(4).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(5).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(6).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(7).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template(8).bmp
-    │  │      TELabel_MultiPatternMatch_PM1_Template.bmp
-    │  │
-    │  ├─LookUpA
-    │  │      TELabel_MultiPatternMatch_PM1_Template.bmp
-    │  │
-    │  └─LookUpB
-    │          TELabel_MultiPatternMatch_PM1_Template.bmp
-    │
-    └─PointPosition
-            PointPosition_AXM.xml
+
+精簡後的專案目錄：
+```
+TY_AXM25_DOE
+├── TY_AXM25_DOE.csproj
+├── App.config
+├── Program.cs
+├── TY_AXM25Form.cs
+├── TY_AXM25Form.Designer.cs
+├── TY_AXM25Form.resx
+├── AXM25Machine.cs
+├── AutoProcess
+│   ├── ThreadCommunicationControl.cs
+│   ├── ThreadCommunicationControl.Designer.cs
+│   ├── ThreadCommunicationControl.resx
+│   ├── ThreadCommunicationVar.cs
+│   └── StateMachine
+│       ├── StateMachine_Buzzer.cs
+│       └── StateMachine_Robot.cs
+├── IO
+│   └── MachineComponent.cs
+├── MachineConfig
+│   └── MachineConfig.cs
+├── Properties
+│   ├── AssemblyInfo.cs
+│   ├── Resources.Designer.cs
+│   ├── Resources.resx
+│   ├── Settings.Designer.cs
+│   └── Settings.settings
+├── Resources
+│   └── Language
+│       └── TY_AXM25Form.zh-TW.resx
+└── Para
+    ├── config.ini
+    ├── ErrorTable.csv
+    ├── IOTable.csv
+    ├── IOTable_Real.csv
+    ├── VisionConfig.ini
+    ├── Components
+    │   ├── Alignment_Sample.ini
+    │   ├── CameraLightControlModule_Sample.ini
+    │   ├── Camera_Sample.ini
+    │   ├── ImageProcessSessionBuilder_Sample.ini
+    │   ├── LightControl_Sample.ini
+    │   ├── NIViewer_Sample.ini
+    │   └── Robot.ini
+    ├── Components_Real
+    │   ├── Alignment.ini
+    │   ├── Camera.ini
+    │   ├── CameraLightControlModule.ini
+    │   ├── ImageProcessSessionBuilder.ini
+    │   ├── LightControl.ini
+    │   ├── NIViewer.ini
+    │   └── Robot.ini
+    ├── ImageProcessSession
+    │   ├── ImageProcessSessionInspect.ini
+    │   ├── ImageProcessSessionLabelA.ini
+    │   ├── ImageProcessSessionLabelA_Back.ini
+    │   ├── ImageProcessSessionLabelB.ini
+    │   ├── ImageProcessSessionLabelB_Back.ini
+    │   ├── ImageProcessSessionLookUpA.ini
+    │   ├── ImageProcessSessionLookUpB.ini
+    │   └── ImageProcessSessionLookUpB1128.ini
+    ├── ImgPattern
+    │   ├── Inspect
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(2).bmp
+    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
+    │   ├── Inspect2
+    │   │   ├── TELabel_MultiPatternMatch_PatternM2_Template.bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(1).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(2).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(3).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(4).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(5).bmp
+    │   │   └── TELabel_MultiPatternMatch_PM2_Template.bmp
+    │   ├── LabelA
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
+    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
+    │   ├── LabelB
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(10).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(2).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(3).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(4).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(5).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(6).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(7).bmp
+    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(8).bmp
+    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
+    │   ├── LookUpA
+    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
+    │   └── LookUpB
+    │       └── TELabel_MultiPatternMatch_PM1_Template.bmp
+    └── PointPosition
+        └── PointPosition_AXM.xml
 ```
