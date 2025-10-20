@@ -185,33 +185,44 @@
 
 ----
 
-關於先前的「類型 'ScrewForm' 已包含 'screwMachine' 的定義」問題，我好像發現原因了:
+1. **檢查並解決命名衝突（ScrewForm 和 screwMachine）**:
+   - 從專案結構來看，存在兩個 `ScrewMachine.cs` 檔案：一個位於專案根目錄 (`BU18SCREW\ScrewMachine.cs`)，另一個位於 `CoreLogic` 資料夾 (`BU18SCREW\CoreLogic\ScrewMachine.cs`)。這很可能導致類別定義衝突，尤其當 `ScrewForm.cs` 被移動到 `UI/` 後，如果 `ScrewForm` 類別引用或包含 `screwMachine` 成員，而兩個 `ScrewMachine` 定義了類似內容。
+   - 此外，`CoreLogic\ScrewForm_AI5.cs` 可能與 `UI\ScrewForm.cs` 形成部分類別 (partial class) `ScrewForm`，但移動檔案後命名空間或定義重複引起錯誤（例如重複的建構子或成員）。
+   - **修正步驟**:
+     - 刪除或合併重複的 `ScrewMachine.cs`。假設根目錄的版本是舊版或多餘，刪除 `BU18SCREW\ScrewMachine.cs`，保留 `CoreLogic\ScrewMachine.cs`。
+     - 在 `ScrewForm.cs` 和 `ScrewForm_AI5.cs` 中，確保它們使用 `partial class ScrewForm` 關鍵字，並檢查是否有重複的 `screwMachine` 定義或建構子簽名。如果有，移除重複部分（例如，如果兩個檔案都定義了 `private ScrewMachine screwMachine;` 或相同參數的 `ScrewForm()` 建構子）。
+     - 如果命名空間不同（例如 `BU18Screw.CoreLogic` vs `BU18Screw.UI`），在移動後更新 `ScrewForm.cs` 的命名空間為一致的（建議使用 `BU18Screw.UI`），並在專案檔 `BU18Screw.csproj` 中更新檔案路徑。
+     - 重建專案測試。
 
-根據警告顯示，不同版本的 "System.Runtime.CompilerServices.Unsafe" 之間發生無法解決的衝突:
+2. **解決 System.Runtime.CompilerServices.Unsafe 版本衝突**:
+   - 這是 NuGet 包依賴衝突，常見於舊版包（如 System.Runtime.CompilerServices.Unsafe 4.5.3）和新版包（如 System.Memory 4.5.5 或其他如 ScottPlot/SkiaSharp）之間。
+   - **修正步驟**:
+     - 在 `App.config` 中添加 assembly binding redirect，將所有版本重定向到較新版（6.0.0.0），因為你的依賴（如 System.Memory 和 SkiaSharp）傾向於較新版 Unsafe。
+       - 編輯 `App.config`，在 `<runtime>` 區段下添加：
+         ```
+         <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+           <dependentAssembly>
+             <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+             <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+           </dependentAssembly>
+         </assemblyBinding>
+         ```
+     - 更新 NuGet 包：使用 Visual Studio 的 NuGet 管理員，將 System.Runtime.CompilerServices.Unsafe 更新到最新版（至少 6.0.0），並重新安裝依賴包（如 System.Memory、ScottPlot、SkiaSharp）以確保一致。
+     - 如果衝突持續，檢查 `packages.config` 和專案檔，移除舊版引用，並重建。
+
+3. **解決處理器架構警告**:
+   - 專案目標為 MSIL (AnyCPU)，但 `NationalInstruments.Vision.Common` 是 x86 特定。
+   - **修正步驟**:
+     - 在 Visual Studio 中，開啟專案屬性 > Build > Platform target，變更為 "x86" 以匹配參考。
+     - 如果專案有 Multiple Platforms，透過 Configuration Manager 確保 Debug/Release 都設為 x86。
+     - 重建並測試運行時行為。
+
+4. **其他專案清理**:
+   - 確保 `BU18Screw.csproj` 中的檔案引用更新（例如 `<Compile Include="UI\ScrewForm.cs" />`）。
+   - 檢查 `SharedLibraries` 的 DLL（如 MtdCV.dll、MtdVisionAlignment.dll）是否與專案架構相符，如果是 x86，確認它們是 x86 建置。
+   - 清空 `bin` 和 `obj` 資料夾後重建，以避免快取問題。
+
+**Git Commit 訊息建議**（假設你使用單一 commit 應用所有修正）:
 ```
-"System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 和 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 之間發生衝突。
-    已選擇 "System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"，因為它是主要組件，而 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 不是。
-    相依於 "System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" [D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll] 的參考。
-        D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll
-          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll" 的項目。
-            System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL
-    相依於 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" [] 的參考。
-        D:\Source_code\BU18Screw\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll
-          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll" 的項目。
-            System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL
-            HarfBuzzSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-            ScottPlot, Version=5.0.54.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL
-            ScottPlot.WinForms, Version=5.0.54.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL
-            SkiaSharp, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-            SkiaSharp.HarfBuzz, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-            SkiaSharp.Views.Desktop.Common, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-            SkiaSharp.Views.WindowsForms, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-            D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\MtdCV.dll
-            D:\Source_code\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug\MtdVisionAlignment.dll
-        D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\OpenCvSharp.dll
-          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\OpenCvSharp.dll" 的項目。
-            D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\MtdCV.dll
-            D:\Source_code\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug\MtdVisionAlignment.dll	BU18Screw			
-警告		所建置之專案的處理器架構 "MSIL" 與參考 "NationalInstruments.Vision.Common, Version=13.1.35.100, Culture=neutral, PublicKeyToken=18cbae0f9955702a, processorArchitecture=x86" 的處理器架構 "x86" 不相符。這可能會導致執行階段失敗。請考慮透過組態管理員變更專案的目標處理器架構，使專案與參考之間的處理器架構相對應，或者使用符合專案目標處理器架構之處理器架構的參考相依性。		
+git commit -m "Fix project refactoring issues: resolve ScrewForm and screwMachine naming conflicts by removing duplicate ScrewMachine.cs and ensuring partial class consistency; add assembly binding redirect for System.Runtime.CompilerServices.Unsafe version conflict; set project platform target to x86 to match NationalInstruments.Vision.Common reference"
 ```
-請你根據上面的提示，幫我修正我的專案，並給出對應的git comment。
