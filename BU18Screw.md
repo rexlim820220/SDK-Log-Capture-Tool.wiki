@@ -185,114 +185,238 @@
 
 ---
 
-```mermaid
-flowchart TD
-    A[Program.cs: Main()] -->|Launch Form| B[TY_AXM25Form.cs: Initialize Form]
-    B -->|Load Config| C[MachineConfig.cs: Load from config.ini, IOTable.csv, etc.]
-    B -->|Initialize Machine| D[AXM25Machine.cs: Setup Machine Components]
-    D -->|Setup IO| E[MachineComponent.cs: Handle IO Operations]
-    D -->|Start Threads| F[ThreadCommunicationVar.cs / ThreadCommunicationControl.cs: Manage Communication]
-    F -->|Execute State Machines| G[StateMachine_Robot.cs: Control Robot Movements]
-    G -->|Interact with External DLLs| H[MtdCV.dll, NationalInstruments.Vision.dll, etc.: Vision and Alignment]
-    G -->|Handle Buzzer| I[StateMachine_Buzzer.cs: Alert Management]
-    H -->|Load Patterns/Images| J[ImgPattern/*.bmp: Pattern Matching Templates]
-    H -->|Process Sessions| K[ImageProcessSession/*.ini: Session Configurations]
-    C -->|Apply Components Config| L[Components/*.ini: Camera, Light, Robot Settings]
-```
+以下是BU18的精簡版專案目錄，請一樣提供程式進入點與呼叫路徑的mermaid workflow:
 
-精簡後的專案目錄：
 ```
-TY_AXM25_DOE
-├── TY_AXM25_DOE.csproj
-├── App.config
-├── Program.cs
-├── TY_AXM25Form.cs
-├── TY_AXM25Form.Designer.cs
-├── TY_AXM25Form.resx
-├── AXM25Machine.cs
-├── AutoProcess
-│   ├── ThreadCommunicationControl.cs
-│   ├── ThreadCommunicationControl.Designer.cs
-│   ├── ThreadCommunicationControl.resx
-│   ├── ThreadCommunicationVar.cs
-│   └── StateMachine
-│       ├── StateMachine_Buzzer.cs
-│       └── StateMachine_Robot.cs
-├── IO
-│   └── MachineComponent.cs
-├── MachineConfig
-│   └── MachineConfig.cs
-├── Properties
-│   ├── AssemblyInfo.cs
-│   ├── Resources.Designer.cs
-│   ├── Resources.resx
-│   ├── Settings.Designer.cs
-│   └── Settings.settings
-├── Resources
-│   └── Language
-│       └── TY_AXM25Form.zh-TW.resx
-└── Para
-    ├── config.ini
-    ├── ErrorTable.csv
-    ├── IOTable.csv
-    ├── IOTable_Real.csv
-    ├── VisionConfig.ini
-    ├── Components
-    │   ├── Alignment_Sample.ini
-    │   ├── CameraLightControlModule_Sample.ini
-    │   ├── Camera_Sample.ini
-    │   ├── ImageProcessSessionBuilder_Sample.ini
-    │   ├── LightControl_Sample.ini
-    │   ├── NIViewer_Sample.ini
-    │   └── Robot.ini
-    ├── Components_Real
-    │   ├── Alignment.ini
-    │   ├── Camera.ini
-    │   ├── CameraLightControlModule.ini
-    │   ├── ImageProcessSessionBuilder.ini
-    │   ├── LightControl.ini
-    │   ├── NIViewer.ini
-    │   └── Robot.ini
-    ├── ImageProcessSession
-    │   ├── ImageProcessSessionInspect.ini
-    │   ├── ImageProcessSessionLabelA.ini
-    │   ├── ImageProcessSessionLabelA_Back.ini
-    │   ├── ImageProcessSessionLabelB.ini
-    │   ├── ImageProcessSessionLabelB_Back.ini
-    │   ├── ImageProcessSessionLookUpA.ini
-    │   ├── ImageProcessSessionLookUpB.ini
-    │   └── ImageProcessSessionLookUpB1128.ini
-    ├── ImgPattern
-    │   ├── Inspect
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(2).bmp
-    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
-    │   ├── Inspect2
-    │   │   ├── TELabel_MultiPatternMatch_PatternM2_Template.bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(1).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(2).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(3).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(4).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM2_Template(5).bmp
-    │   │   └── TELabel_MultiPatternMatch_PM2_Template.bmp
-    │   ├── LabelA
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
-    │   ├── LabelB
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(1).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(10).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(2).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(3).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(4).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(5).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(6).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(7).bmp
-    │   │   ├── TELabel_MultiPatternMatch_PM1_Template(8).bmp
-    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
-    │   ├── LookUpA
-    │   │   └── TELabel_MultiPatternMatch_PM1_Template.bmp
-    │   └── LookUpB
-    │       └── TELabel_MultiPatternMatch_PM1_Template.bmp
-    └── PointPosition
-        └── PointPosition_AXM.xml
+D:.
+│  .gitattributes
+│  .gitignore
+│  README.md
+│
+├─BU18Screw
+│  │  BU18Screw.sln
+│  │
+│  ├─BU18Screw
+│  │  │  App.config
+│  │  │  BU18Screw.csproj
+│  │  │  OpenTK.dll.config
+│  │  │  packages.config
+│  │  │  Program.cs
+│  │  │  ScrewInfoCarlo.cs
+│  │  ├─CoreLogic
+│  │  │  │  ScrewForm_AI5.cs
+│  │  │  │  ScrewMachine.cs
+│  │  │  │
+│  │  │  ├─AutoProcess
+│  │  │  │      ChkAssemConnStateMachine.cs
+│  │  │  │      ChkAssemHndshkStateMachine.cs
+│  │  │  │      ScrewActionStatus.cs
+│  │  │  │      ScrewInfo.cs
+│  │  │  │      ScrewPosCalStateMachine.cs
+│  │  │  │      ScrewResult.cs
+│  │  │  │      ScrewResultStateMachine.cs
+│  │  │  │      ScrewSignalStateMachine.cs
+│  │  │  │      ScrewStateMachine.cs
+│  │  │  │      ThreadCommunicationVar.cs
+│  │  │  │
+│  │  │  ├─Components
+│  │  │  │      MachineComponent.cs
+│  │  │  │      MachineConfig.cs
+│  │  │  │      MtdXmlParser.cs
+│  │  │  │      Reader.cs
+│  │  │  │      Rs232Extension.cs
+│  │  │  │      WebServiceFunc.cs
+│  │  │  │
+│  │  │  └─MessageBox
+│  │  │          MtdMessageBox.cs
+│  │  └─UI
+│  │      │  ScrewForm.cs
+│  │      │  ScrewForm.Designer.cs
+│  │      │  ScrewForm.resx
+│  │      │
+│  │      ├─AdditionalForm
+│  │      │      FormRs232Setting.cs
+│  │      │      FormRs232Setting.Designer.cs
+│  │      │      FormRs232Setting.resx
+│  │      │      FormSelectProductType.cs
+│  │      │      FormSelectProductType.Designer.cs
+│  │      │      FormSelectProductType.resx
+│  │      │
+│  │      ├─AdditionalUserControl
+│  │      │      Rs232SettingControl.resx
+│  │      │      ScrewControllerWithScottPlot.cs
+│  │      │      ScrewControllerWithScottPlot.Designer.cs
+│  │      │      ScrewControllerWithScottPlot.resx
+│  │      │
+│  │      ├─AdditionalUserInterface
+│  │      │  │  AlignUserControlManager.cs
+│  │      │  │
+│  │      │  ├─AlignManagerUserInterface
+│  │      │  │      AlignManager.cs
+│  │      │  │      AlignManagerUserControl.cs
+│  │      │  │      AlignManagerUserControl.Designer.cs
+│  │      │  │      AlignManagerUserControl.resx
+│  │      │  │      AlignUserControlManager.cs
+│  │      │  │
+│  │      │  └─ImgProcUserInterface
+│  │      │          ExptimeUserControl.cs
+│  │      │          ExptimeUserControl.Designer.cs
+│  │      │          ExptimeUserControl.resx
+│  │      │          ImgCaptureManager.cs
+│  │      │          ImgprocManagerUserControl.cs
+│  │      │          ImgprocManagerUserControl.Designer.cs
+│  │      │          ImgprocManagerUserControl.resx
+│  │      │          ImgprocUserControl.cs
+│  │      │          ImgprocUserControl.Designer.cs
+│  │      │          ImgprocUserControl.resx
+│  │      │          LightIntensityUserControl.cs
+│  │      │          LightIntensityUserControl.Designer.cs
+│  │      │          LightIntensityUserControl.resx
+│  │      │
+│  │      └─CaliHelper
+│  │              CalibHelperUI.cs
+│  │              CalibHelperUI.designer.cs
+│  │              CalibHelperUI.resx
+│  │              ConfigManager.cs
+│  │              DataProperty.cs
+│  │
+│  └─SharedLibraries
+│      │  MtdSharedLibraries.sln
+│      │  MtdSharedLibraries.vssscc
+└─BU18Screw_Para
+    ├─AlignmentPara
+    │  └─CameraInHand
+    │          AlignmentFeatures_ScrewAlignment.csv
+    │          HandEyeCalib_ScrewAlignment.ini
+    │          ImgProcSessionBuilder.ini
+    │          ImgProcSessionParameter.ini
+    │          ScrewAlignment.ini
+    │          ToolOffset_ScrewAlignment.csv
+    │
+    ├─CalibHelperPara
+    │      CARLO-NEXT.xml
+    │      CARLO.xml
+    │      ELLINGTON-S.xml
+    │      FRONTIER.xml
+    │
+    ├─CyberClone
+    │      CARLO-NEXT_Config.xml
+    │      CARLO_Config.xml
+    │      CARLO_NEXT_Config.xml
+    │      CyberClone.xml
+    │      ELLINGTON-S_Config.xml
+    │      FRONTIER_Config.xml
+    │
+    ├─ImgCaptureManager_CameraInHand
+    │  │  CaptureImageSetting.ini
+    │  │
+    │  ├─CARLO
+    │  │  ├─ColdPlate_Screw
+    │  │  │  │  ImageProcessParaConfig.ini
+    │  │  │  │  ImageProcessSessionConfig.ini
+    │  │  │  │
+    │  │  │  └─ImgTemplate
+    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │  │          FRONTIER_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │  │
+    │  │  ├─MB_Screw
+    │  │  │  │  ImageProcessParaConfig.ini
+    │  │  │  │  ImageProcessSessionConfig.ini
+    │  │  │  │
+    │  │  │  └─ImgTemplate
+    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template(1).bmp
+    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │  │
+    │  │  ├─PowerBD_Screw_1_1
+    │  │  │  │  ImageProcessParaConfig.ini
+    │  │  │  │  ImageProcessSessionConfig.ini
+    │  │  │  │
+    │  │  │  └─ImgTemplate
+    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │  │
+    │  │  ├─PowerBD_Screw_1_2
+    │  │  │  │  ImageProcessParaConfig.ini
+    │  │  │  │  ImageProcessSessionConfig.ini
+    │  │  │  │
+    │  │  │  └─Template
+    │  │  │          CARLO_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │  │
+    │  │  └─PowerBD_Screw_2_1
+    │  │      │  ImageProcessParaConfig.ini
+    │  │      │  ImageProcessSessionConfig.ini
+    │  │      │
+    │  │      └─ImgTemplate
+    │  │              CARLO_MultiPatternMatch_MultiMatch_Template.bmp
+    │  │
+    │  ├─CARLO-NEXT
+    │  │  └─MB_Screw
+    │  │      │
+    │  │      └─ImgTemplate
+    │  │
+    │  ├─ELLINGTON-S
+    │  │  └─EllingMB
+    │  │      │  ImageProcessParaConfig.ini
+    │  │      │  ImageProcessSessionConfig.ini
+    │  │      │
+    │  │      └─ImgTemplate
+    │  │
+    │  └─FRONTIER
+    │      ├─FeatureMark
+    │      │      ImageProcessParaConfig.ini
+    │      │      ImageProcessSessionConfig.ini
+    │      │
+    │      ├─MB
+    │      │  │  ImageProcessParaConfig.ini
+    │      │  │  ImageProcessSessionConfig.ini
+    │      │  │
+    │      │  └─ImgTemplate
+    │      │
+    │      └─PowerBD
+    │          │  ImageProcessParaConfig.ini
+    │          │  ImageProcessSessionConfig.ini
+    │          │
+    │          └─ImgTemplate
+    │
+    ├─Para
+    │  │  AlignmentData.ini
+    │  │  config.ini
+    │  │  ErrorTable.csv
+    │  │  IOTable.csv
+    │  │  Number.log
+    │  │  ScrewDriverSetting.ini
+    │  │  ScrewInfo.xml
+    │  │
+    │  ├─Components
+    │  │      Camera.ini
+    │  │      CameraLightControlModule.ini
+    │  │      LightControl.ini
+    │  │      NIViewer.ini
+    │  │      Robot.ini
+    │  │
+    │  └─EpsonRobot
+    │      │  CARLO-NEXT.xml
+    │      │  CARLO.xml
+    │      │  ELLINGTON-S.xml
+    │      │  FRONTIER.xml
+    │      │
+    │      ├─Backup
+    │      │  ├─CARLO
+    │      │  │
+    │      │  ├─CARLO-NEXT
+    │      │  │
+    │      │  ├─ELLINGTON-S
+    │      │  │
+    │      │  └─FRONTIER
+    │      │
+    │      ├─CARLO
+    │      │
+    │      ├─CARLO-NEXT
+    │      │
+    │      ├─ELLINGTON-S
+    │      │
+    │      └─FRONTIER
+    │
+    └─RawData
+        └─Log
+                    
 ```
