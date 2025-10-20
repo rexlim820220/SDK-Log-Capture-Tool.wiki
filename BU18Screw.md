@@ -182,3 +182,36 @@
 5. 如果需要校準，添加CaliHelper UI。
 
 如果遇到特定錯誤，請提供截圖或錯誤訊息，我可進一步指導。完成後，您的專案將是精簡版，聚焦於鎖附螺絲需求！
+
+----
+
+關於先前的「類型 'ScrewForm' 已包含 'screwMachine' 的定義」問題，我好像發現原因了:
+
+根據警告顯示，不同版本的 "System.Runtime.CompilerServices.Unsafe" 之間發生無法解決的衝突:
+```
+"System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 和 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 之間發生衝突。
+    已選擇 "System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"，因為它是主要組件，而 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" 不是。
+    相依於 "System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" [D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll] 的參考。
+        D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll
+          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll" 的項目。
+            System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL
+    相依於 "System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" [] 的參考。
+        D:\Source_code\BU18Screw\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll
+          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll" 的項目。
+            System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL
+            HarfBuzzSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+            ScottPlot, Version=5.0.54.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL
+            ScottPlot.WinForms, Version=5.0.54.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL
+            SkiaSharp, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+            SkiaSharp.HarfBuzz, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+            SkiaSharp.Views.Desktop.Common, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+            SkiaSharp.Views.WindowsForms, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+            D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\MtdCV.dll
+            D:\Source_code\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug\MtdVisionAlignment.dll
+        D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\OpenCvSharp.dll
+          專案檔項目 Include 造成參考 "D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\OpenCvSharp.dll" 的項目。
+            D:\Source_code\BU18Screw\SharedLibraries\mtd-share-lib-mtdcv\bin\Debug\MtdCV.dll
+            D:\Source_code\BU18Screw\SharedLibraries\MtdEditor.Library.VisionAlignment\bin\Debug\MtdVisionAlignment.dll	BU18Screw			
+警告		所建置之專案的處理器架構 "MSIL" 與參考 "NationalInstruments.Vision.Common, Version=13.1.35.100, Culture=neutral, PublicKeyToken=18cbae0f9955702a, processorArchitecture=x86" 的處理器架構 "x86" 不相符。這可能會導致執行階段失敗。請考慮透過組態管理員變更專案的目標處理器架構，使專案與參考之間的處理器架構相對應，或者使用符合專案目標處理器架構之處理器架構的參考相依性。		
+```
+請你根據上面的提示，幫我修正我的專案，並給出對應的git comment。
