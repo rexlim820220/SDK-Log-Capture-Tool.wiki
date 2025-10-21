@@ -43,3 +43,5 @@ ATEQ F620 通訊：你可以選擇 RS232 或 Modbus RTU，建議封裝通訊模�
 測試結果解析：F620 回傳的 log 通常包含壓力值、洩漏率、測試狀態（PASS/FAIL），需解析並顯示。
 
 SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並記錄上傳狀態。
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/ba8f5d0f-293b-4867-99cc-d1939161411a" />
