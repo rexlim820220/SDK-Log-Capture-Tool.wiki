@@ -320,21 +320,17 @@ Form: Multi-Device Data Logger
 --------------------------------
 ```
 
-#### 11. **Save and Test**
-- Save the project (`Ctrl+S`).
-- Run (`F5`) to verify the layout and tab navigation.
-- Test barcode input by focusing the ISN text box and simulating a scan (type text and press Enter).
-- Add event handlers for buttons and communication logic as needed.
-
-#### 12. **Next Steps**
-- Implement ISN validation logic specific to your requirements.
-- Add Modbus RTU code for ATEQ F620 (e.g., using NModbus to send commands like 0x05 to address 0x0001 for starting a cycle).
-- Define protocols for water bath and N₂ filler (e.g., ASCII commands over RS-232).
-- Implement SFIS upload (e.g., HTTP client or SQL connection).
-- Add error handling for RS-232 communication and log saving (e.g., to CSV).
-
-This layout aligns with the workflow, integrates barcode scanning, and supports SFIS upload while remaining intuitive for non-programmers. If you need specific code for Modbus RTU, SFIS integration, or device-specific protocols, please provide more details (e.g., water bath/N₂ filler command formats or SFIS API specs).
-
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23044733/SDK-Log-Capture-Tool.zip)
+|嚴重性|程式碼|說明|專案|檔案|行|隱藏項目狀態|
+|-----|------|----|----|---|---|---------|
+|錯誤|CS0246|找不到類型或命名空間名稱 'ModbusClient' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\ATEQ\AteqModbusReader.cs|11|作用中|
+|錯誤|CS0246|找不到類型或命名空間名稱 'ModbusClient' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\ATEQ\AteqModbusReader.cs|18|作用中|
+|錯誤|CS0246|找不到類型或命名空間名稱 'IAteqReader' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|8|作用中|
+|錯誤|CS0246|找不到類型或命名空間名稱 'AteqModbusReader' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|19|作用中|
+|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|20|作用中|
+|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|24|作用中|
+|錯誤|CS0103|名稱 'txtLeakATEQ' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs	89|作用中|
+|錯誤|CS0103|名稱 'lblResultATEQ' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|90|作用中|
+|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|91|作用中|
+|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|95|作用中|
 
 
