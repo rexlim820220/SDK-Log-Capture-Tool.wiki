@@ -320,17 +320,13 @@ Form: Multi-Device Data Logger
 --------------------------------
 ```
 
-|嚴重性|程式碼|說明|專案|檔案|行|隱藏項目狀態|
-|-----|------|----|----|---|---|---------|
-|錯誤|CS0246|找不到類型或命名空間名稱 'ModbusClient' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\ATEQ\AteqModbusReader.cs|11|作用中|
-|錯誤|CS0246|找不到類型或命名空間名稱 'ModbusClient' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\ATEQ\AteqModbusReader.cs|18|作用中|
-|錯誤|CS0246|找不到類型或命名空間名稱 'IAteqReader' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|8|作用中|
-|錯誤|CS0246|找不到類型或命名空間名稱 'AteqModbusReader' (是否遺漏了 using 指示詞或組件參考?)|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|19|作用中|
-|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|20|作用中|
-|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|24|作用中|
-|錯誤|CS0103|名稱 'txtLeakATEQ' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs	89|作用中|
-|錯誤|CS0103|名稱 'lblResultATEQ' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|90|作用中|
-|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|91|作用中|
-|錯誤|CS0103|名稱 'lblATEQStatus' 不存在於目前的內容中|SDK-Log-Capture-Tool|D:\SDK-Log-Capture-Tool\Form1.cs|95|作用中|
 
+```
+fix: resolve missing references and UI control errors for ATEQ Modbus integration
+
+- Installed EasyModbusTCP.NET via NuGet to support ModbusClient
+- Added using directives for ATEQ namespace and EasyModbus
+- Created missing UI controls: lblATEQStatus, txtLeakATEQ, lblResultATEQ
+- Ensured ATEQ reader classes are included and compiled in project
+```
 
