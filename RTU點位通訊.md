@@ -79,4 +79,5 @@ fix: enable row insertion into dataGrid_Water with ISN, StartTime, EndTime value
 
 ---
 
-如果你想讓這個表格支援排序、搜尋、或匯出功能，我可以幫你加上完整的模組。要不要我們下一步來設計 SFIS 上傳格式與驗證流程？
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23049183/SDK-Log-Capture-Tool.zip)
+
