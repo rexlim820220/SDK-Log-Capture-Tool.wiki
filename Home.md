@@ -329,3 +329,7 @@ Form: Multi-Device Data Logger
 - Add error handling for RS-232 communication and log saving (e.g., to CSV).
 
 This layout aligns with the workflow, integrates barcode scanning, and supports SFIS upload while remaining intuitive for non-programmers. If you need specific code for Modbus RTU, SFIS integration, or device-specific protocols, please provide more details (e.g., water bath/N₂ filler command formats or SFIS API specs).
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23044733/SDK-Log-Capture-Tool.zip)
+
+
