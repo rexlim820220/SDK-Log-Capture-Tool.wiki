@@ -51,121 +51,35 @@ SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並
 
 ---
 
-<html><head></head><body><p>以下是加上來源頁碼註解後的完整整理，可直接用於技術報告或團隊簡報：</p>
-<hr>
-<h2>📘 ATEQ F620 以 Modbus RTU 監控測試執行狀態與結果之背景知識整理</h2>
-<hr>
-<h3>一、背景說明</h3>
-<p>ATEQ F620 是一台 <strong>氣密與洩漏測試儀（Leak Tester）</strong>，可透過 <strong>Modbus RTU 通訊協定</strong> 讓外部系統讀取其狀態、測試結果與警報訊息。<br>
+<h3 data-start="265" data-end="275">一、背景說明</h3>
+<p data-start="276" data-end="371">ATEQ F620 是一台 <strong data-start="290" data-end="315">氣密與洩漏測試儀（Leak Tester）</strong>，可透過 <strong data-start="320" data-end="339">Modbus RTU 通訊協定</strong> 讓外部系統讀取其狀態、測試結果與警報訊息。<br data-start="361" data-end="364">
 用途包含：</p>
-<ul>
-<li>
-<p>檢查設備是否正在運行或閒置（Idle / Running）</p>
+<ul data-start="372" data-end="503">
+<li data-start="372" data-end="405">
+<p data-start="374" data-end="405">檢查設備是否正在運行或閒置（Idle / Running）</p>
 </li>
-<li>
-<p>確認是否人工啟動並完成測試循環</p>
+<li data-start="406" data-end="425">
+<p data-start="408" data-end="425">確認是否人工啟動並完成測試循環</p>
 </li>
-<li>
-<p>取得最近一次測試結果（Pass / Fail）</p>
+<li data-start="426" data-end="453">
+<p data-start="428" data-end="453">取得最近一次測試結果（Pass / Fail）</p>
 </li>
-<li>
-<p>監控異常與警報（Alarm）</p>
+<li data-start="454" data-end="472">
+<p data-start="456" data-end="472">監控異常與警報（Alarm）</p>
 </li>
-<li>
-<p>匯出 log 或整合至 MES / SCADA 系統</p>
+<li data-start="473" data-end="503">
+<p data-start="475" data-end="503">匯出 log 或整合至 MES / SCADA 系統</p>
 </li>
 </ul>
-<hr>
-<h3>二、Modbus RTU 通訊要點</h3>
-
+<hr data-start="505" data-end="508">
+<h3 data-start="510" data-end="531">二、Modbus RTU 通訊要點</h3>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
 項目 | 說明
 -- | --
 協定類型 | Modbus RTU (RS-485 通訊)
 通訊模式 | Master-Slave；ATEQ 為 Slave
 資料長度 | 每個寄存器（Register）16-bit
-主要功能碼 (Function Codes) | 03：讀取保持寄存器（Read Holding Registers）04：讀取輸入寄存器（Read Input Registers）06：寫入單一寄存器（Write Single Register）16：寫入多重寄存器（Write Multiple Registers）
-寄存器編號格式 | 以 4xxxx（Holding Register）表示，實際傳輸時需減 40001 位移。
+主要功能碼 (Function Codes) | 03：讀取保持寄存器（Read Holding Registers）04：讀取輸入寄存器（Read Input Registers）06：寫入單一寄存器（Write Single Register）10：寫入多重寄存器（Write Multiple Registers）
+寄存器位址表示方式 | 文件中以 16 進位 表示（例如 0x0000）。傳輸時仍依 Modbus 標準處理。
 
-
-<hr>
-<h3>四、監控與紀錄的邏輯流程</h3>
-<ol>
-<li>
-<p><strong>定期讀取 Cycle Status (40001)</strong></p>
-<ul>
-<li>
-<p>若值為「Running」→ 測試正在進行。</p>
-</li>
-<li>
-<p>若變為「Idle」→ 測試可能結束。</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>檢查 Result Code (40109)</strong></p>
-<ul>
-<li>
-<p>2 表示 PASS</p>
-</li>
-<li>
-<p>3 表示 FAIL</p>
-</li>
-<li>
-<p>其他值為未完成或異常。</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>讀取 Result Area (40097–40112)</strong></p>
-<ul>
-<li>
-<p>包含測試壓力、洩漏率、測試時間等資料，用於記錄 log。</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>讀取 Alarm Table (40200–40219)</strong></p>
-<ul>
-<li>
-<p>若 bitmask 中有啟動位元，表示有異常或警報。</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>依照監控邏輯撈取結果並記錄於系統日誌或資料庫。</strong></p>
-</li>
-</ol>
-<hr>
-<h3>五、Address Mapping 的應用彈性</h3>
-<ul>
-<li>
-<p>若僅針對 F620 並監控主要狀態與結果，可<strong>直接以寄存器地址呼叫</strong>，不需建立額外的 mapping table。</p>
-</li>
-<li>
-<p>若後續系統需支援多型號（如 F28、F28+），建議建立 <strong>address mapping table</strong>，以維護跨設備兼容性。</p>
-</li>
-<li>
-<p>若單機應用，可使用獨立函式方式映射，如 <code>get_status()</code>、<code>get_result()</code>、<code>get_alarm()</code> 等，保持結構清晰。</p>
-</li>
-</ul>
-<hr>
-<h3>六、後續工作建議</h3>
-<ol>
-<li>
-<p><strong>確認設備實際通訊參數</strong>（Slave ID、Baud rate、Parity）。</p>
-</li>
-<li>
-<p><strong>實測寄存器回應值</strong>，確定文件位址與實機一致。</p>
-</li>
-<li>
-<p><strong>設計週期性輪詢邏輯</strong>，確保不干擾人工操作。</p>
-</li>
-<li>
-<p><strong>校對 Alarm bitmask 對應意義</strong>，以正確標示 log 中異常原因。</p>
-</li>
-<li>
-<p><strong>建立最小監控模板</strong>（建議每秒讀取：40001、40109、40200）。</p>
-</li>
-</ol>
-<hr>
-<p>是否希望我幫你把這份內容轉換成 Markdown 格式（方便貼進 Notion / GitLab Wiki），或直接排版成 PowerPoint 提綱？</p></body></html>
+</div></div>
