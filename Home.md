@@ -85,17 +85,15 @@ SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並
 
 
 
-</div></div>
+</div>
+</div>
 
-<html><head></head><body>
 功能 | 寄存器範圍 (16進位地址) | 用途說明 | 來源頁碼
 -- | -- | -- | --
 Cycle Status | 0x0000 | 顯示當前測試循環狀態（Idle / Running / Test Ended 等）。可監控是否被人工啟動。 | 📄 p.19
 Result Area | 0x0060 – 0x006F | 儲存最近一次測試的數值與結果，例如壓力、洩漏率、測試時間等。 | 📄 p.24
 Result Code | 0x006D | 測試結果代碼（0=未開始, 1=進行中, 2=PASS, 3=FAIL）。 | 📄 p.24
 Alarm Table | 0x00C8 – 0x00DB | 顯示當前警報與異常狀態。以 bitmask 顯示警報是否啟動。 | 📄 p.30–31
-
-</body></html>
 
 四、監控與紀錄的邏輯流程
 
