@@ -320,13 +320,164 @@ Form: Multi-Device Data Logger
 --------------------------------
 ```
 
+我們之前提過，接下來的重點會放在透過Modbus RTU和ATEQ F620溝通。在檢視了別人寫好的`\SharedLibraries0924\SharedLibraries`後，我透過關鍵字找到以下程式片段:
 
 ```
-fix: resolve missing references and UI control errors for ATEQ Modbus integration
-
-- Installed EasyModbusTCP.NET via NuGet to support ModbusClient
-- Added using directives for ATEQ namespace and EasyModbus
-- Created missing UI controls: lblATEQStatus, txtLeakATEQ, lblResultATEQ
-- Ensured ATEQ reader classes are included and compiled in project
+MtdElectricCylinder\Controller\ElecCylinderController.cs:37:        private readonly IElecCylinderModbus modBus;
+MtdElectricCylinder\Controller\ElecCylinderController.cs:46:        internal ElecCylinderController(ElecCylinderData data, IElecCylinderModbus mtdModeBus, Ini config)
+MtdElectricCylinder\Controller\ElecCylinderController.cs:52:            modBus = mtdModeBus;
+MtdElectricCylinder\Controller\ElecCylinderController.cs:238:            HwReturnData<ModbusRtuReturnData> data = Servo(isOn);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:247:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> data = Initial();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:256:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> data = MovePosition(positionMM, motionType, setting); //, motionPosType
+MtdElectricCylinder\Controller\ElecCylinderController.cs:265:            HwReturnData<ModbusRtuReturnData> data = ClearError();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:283:                        modBus.UpdatePortName(portName);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:396:        public HwReturnData<ModbusRtuReturnData> Servo(bool isOn)
+MtdElectricCylinder\Controller\ElecCylinderController.cs:398:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:403:                result = modBus.Servo(ElecCylinderData.Id, isOn);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:430:                HwReturnData<ModbusRtuReturnData> exceptionData = SetExceptionLog(Categories.ELEC_CYLINDER, ex);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:443:        public HwReturnData<Dictionary<string, ModbusRtuReturnData>> Initial()
+MtdElectricCylinder\Controller\ElecCylinderController.cs:445:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:450:                result = modBus.Initial(ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:480:                HwReturnData<ModbusRtuReturnData> exceptionData = SetExceptionLog(Categories.ELEC_CYLINDER, ex);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:494:        public HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePoint(string pointName, ElecCylinderMotionType motionType, ElecCylinderSetting setting = null)
+MtdElectricCylinder\Controller\ElecCylinderController.cs:496:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:505:                HwReturnData<ModbusRtuReturnData> exceptionData = SetExceptionLog(Categories.ELEC_CYLINDER, ex);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:523:        public HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePosition(decimal positionMM, ElecCylinderMotionType motionType, ElecCylinderSetting setting = null) //, ElecCylinderMotionPosType motionPosType = ElecCylinderMotionPosType.Absoulate
+MtdElectricCylinder\Controller\ElecCylinderController.cs:525:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:560:                result = modBus.MovePosition(ElecCylinderData.Id, settingValue, ctlValue);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:615:                HwReturnData<ModbusRtuReturnData> exceptionData = SetExceptionLog(Categories.ELEC_CYLINDER, ex);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:629:        public HwReturnData<ModbusRtuReturnData> ClearError()
+MtdElectricCylinder\Controller\ElecCylinderController.cs:631:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Controller\ElecCylinderController.cs:636:                result = modBus.ClearError(ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:671:                HwReturnData<ModbusRtuReturnData> exceptionData = SetExceptionLog(Categories.ELEC_CYLINDER, ex);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:694:        private HwReturnData<ModbusRtuReturnData> SetExceptionLog<T>(Categories category, T ex, [CallerMemberName] string memberName = "") where T : Exception
+MtdElectricCylinder\Controller\ElecCylinderController.cs:698:            return new HwReturnData<ModbusRtuReturnData>()
+MtdElectricCylinder\Controller\ElecCylinderController.cs:713:                    modBus.ReadResponseRegister((byte)ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:714:                    Dictionary<ElecCylinderResponseType, bool> data = modBus.GetResponseStatus((byte)ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:719:                    errorCode = modBus.GetErrorCode(ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:720:                    currentPos  = modBus.GetCurrentPosition(ElecCylinderData.Id);
+MtdElectricCylinder\Controller\ElecCylinderController.cs:741:            if (modBus != null) modBus.Dispose();
+MtdElectricCylinder\ElecCylinderFactory.cs:91:                        #region Create Modbus
+MtdElectricCylinder\ElecCylinderFactory.cs:94:                        AbsElecCylinderModbus modbus = CreateModbus(portSetting);
+MtdElectricCylinder\ElecCylinderFactory.cs:95:                        if (modbus == null) throw new Exception("Create modbus fail!" + Environment.NewLine + "Please check " + dataConfig.IniFilePath + " and " + serialPortSettingConfig.IniFilePath);
+MtdElectricCylinder\ElecCylinderFactory.cs:96:                        #endregion Create Modbus
+MtdElectricCylinder\ElecCylinderFactory.cs:99:                        modbus.SetId(data.Id);
+MtdElectricCylinder\ElecCylinderFactory.cs:102:                        ElecCylinderController controller = new ElecCylinderController(data, modbus, dataConfig);
+MtdElectricCylinder\ElecCylinderFactory.cs:233:        private AbsElecCylinderModbus CreateModbus(SerialPortSetting portSetting)
+MtdElectricCylinder\ElecCylinderFactory.cs:235:            AbsElecCylinderModbus result = null;
+MtdElectricCylinder\ElecCylinderFactory.cs:236:            IEnumerable<KeyValuePair<string, AbsElecCylinderModbus>> enumModbus = ElecCylinderModbusPool.GetInstance().ModbusPool
+MtdElectricCylinder\ElecCylinderFactory.cs:238:            if (enumModbus.Count().Equals(1)) result = enumModbus.First().Value;
+MtdElectricCylinder\ElecCylinderFactory.cs:239:            else if (enumModbus.Count().Equals(0))
+MtdElectricCylinder\ElecCylinderFactory.cs:244:                        result = new ElecCylinderModbus(portSetting);
+MtdElectricCylinder\ElecCylinderFactory.cs:247:                        result = new VirtualModbus(portSetting);
+MtdElectricCylinder\ElecCylinderFactory.cs:250:                ElecCylinderModbusPool.GetInstance().ModbusPool.TryAdd(portSetting.PortName, result);
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:14:    internal class ElecCylinderModbusPool:IDisposable
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:16:        private static ElecCylinderModbusPool instance;
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:17:        public static ElecCylinderModbusPool GetInstance()
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:19:            if (instance == null) instance = new ElecCylinderModbusPool();
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:23:        private ConcurrentDictionary<string, AbsElecCylinderModbus> modbusPool;
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:24:        public ConcurrentDictionary<string, AbsElecCylinderModbus> ModbusPool { get { return modbusPool; } }
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:25:        private ElecCylinderModbusPool() { modbusPool = new ConcurrentDictionary<string, AbsElecCylinderModbus>(); }
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:28:            if (modbusPool.Count > 0)
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:30:                ConcurrentDictionary<string, AbsElecCylinderModbus> newPool = new ConcurrentDictionary<string, AbsElecCylinderModbus>();
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:31:                Interlocked.Exchange(ref modbusPool, newPool);
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:36:            if (modbusPool != null)
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:38:                if (modbusPool.Count > 0) modbusPool.Clear();
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:39:                modbusPool = null;
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:55:    internal abstract class AbsElecCylinderModbus : IElecCylinderModbus, IDisposable
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:64:        public AbsElecCylinderModbus(SerialPortSetting setting)
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:113:        protected abstract HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderSettingType settingType, ushort value, bool isWrite, [CallerMemberName] string memberName = "");
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:114:        protected abstract HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, ushort value, [CallerMemberName] string memberName = "");
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:115:        protected abstract HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, List<ushort> value, [CallerMemberName] string memberName = "");
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:119:        public abstract HwReturnData<ModbusRtuReturnData> Servo(ushort id, bool isServoOn);
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:120:        public abstract HwReturnData<Dictionary<string, ModbusRtuReturnData>> Initial(ushort id);
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:121:        public abstract HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePosition(ushort id, Dictionary<ElecCylinderSettingType, ushort> settingValue, Dictionary<ElecCylinderCtlType, bool> ctlValue);
+MtdElectricCylinder\Modbus\AbsCylinderModbus.cs:122:        public abstract HwReturnData<ModbusRtuReturnData> ClearError(ushort id);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:13:    internal class ElecCylinderModbus : AbsElecCylinderModbus
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:17:        private MtdModBus modbus;
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:18:        public ElecCylinderModbus(SerialPortSetting setting): base(setting)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:20:            CreateModBus(false);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:23:        private void CreateModBus(bool throwEx)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:27:                modbus = new MtdModBus(portSetting.PortName, portSetting.BaudRate, portSetting.DataBits, portSetting.PortParity, portSetting.PortStopBits, portSetting.ReadTimeout);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:48:                { ElecCylinderFuncType.Servo, new FuncMappingData(){ Address =  0x1605, ReadWrite = MtdModBus.WRITE} },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:49:                { ElecCylinderFuncType.Initial, new FuncMappingData() { Address = 0x1605, ReadWrite = MtdModBus.WRITE} },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:50:                { ElecCylinderFuncType.Motion, new FuncMappingData(){ Address = 0x1600, ReadWrite = MtdModBus.MULTIPLE_WRITE } },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:51:                { ElecCylinderFuncType.ClearError, new FuncMappingData() { Address = 0x1605, ReadWrite = MtdModBus.WRITE } },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:52:                { ElecCylinderFuncType.CurrPosition, new FuncMappingData() { Address = 0x160c, ReadWrite = MtdModBus.READ } },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:53:                { ElecCylinderFuncType.ReadError, new FuncMappingData() { Address = 0x160f, ReadWrite = MtdModBus.READ } },
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:54:                { ElecCylinderFuncType.StatusResponse, new FuncMappingData() { Address = 0x1611, ReadWrite = MtdModBus.READ } }
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:85:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderSettingType settingType, ushort value, bool isWrite, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:88:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:93:            result.ReturnData.SendFunctionCode = isWrite ? MtdModBus.WRITE : MtdModBus.READ;
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:95:            result.ReturnData.SendCrc = MtdModBus.CalculateCRC(id, isWrite ? MtdModBus.WRITE : MtdModBus.READ, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:100:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, ushort value, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:103:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:110:            result.ReturnData.SendCrc = MtdModBus.CalculateCRC(id, data.ReadWrite, data.Address, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:115:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, List<ushort> value, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:118:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:125:            result.ReturnData.SendCrc = MtdModBus.CalculateCRC(id, data.ReadWrite, data.Address, (ushort)value.Count, (byte)(value.Count * sizeof(ushort)), value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:131:        public override HwReturnData<ModbusRtuReturnData> Servo(ushort id, bool isServoOn)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:135:                HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:144:        public override HwReturnData<Dictionary<string, ModbusRtuReturnData>> Initial(ushort id)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:148:                HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:150:                HwReturnData<ModbusRtuReturnData> clearActionResult = ClearAction(id);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:153:                HwReturnData<ModbusRtuReturnData> initialResult = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:173:        public override HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePosition(ushort id, Dictionary<ElecCylinderSettingType, ushort> settingValue, Dictionary<ElecCylinderCtlType, bool> ctlValue)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:177:                HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:179:                HwReturnData<ModbusRtuReturnData> clearActionResult = ClearAction(id);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:181:                HwReturnData<ModbusRtuReturnData> motionResult = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:200:        public override HwReturnData<ModbusRtuReturnData> ClearError(ushort id)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:204:                HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:219:                ushort[] response = modbus.ReadHoldingRegisters((byte)id, registerAddr, 1);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:230:                ushort[] response = modbus.ReadHoldingRegisters((byte)id, registerAddr, 1);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:241:                ushort[] data = modbus.ReadHoldingRegisters(slaveAddr, registerAddr, 1);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:261:                CreateModBus(true);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:267:            if (modbus != null) modbus.Dispose();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:271:        private HwReturnData<ModbusRtuReturnData> ClearAction(ushort id)
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:279:                HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>();
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:291:        //    return modbus.ReadHoldingRegisters(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:296:        //    return modbus.ReadHoldingRegistersAsync(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:302:        //    byte[] response = modbus.WriteSingleRegister(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:310:        //    return modbus.WriteSingleRegisterAsync(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:316:        //    return modbus.ReadHoldingRegisters(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:321:        //    return modbus.ReadHoldingRegistersAsync(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:326:        //    byte[] response = modbus.WriteSingleRegister(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:334:        //    return modbus.WriteSingleRegisterAsync(slaveAddr, registerAddr, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:357:            byte[] response = modbus.WriteMultipleRegisters(slaveAddr, registerAddr, registerCount, totalBytes, value);
+MtdElectricCylinder\Modbus\ElecCylinderModbus.cs:366:            byte[] respose = modbus.WriteSingleRegister(slaveAddr, registerAddr, ctlUShort);
+MtdElectricCylinder\Modbus\IElecCylinderModbus.cs:12:    internal interface IElecCylinderModbus
+MtdElectricCylinder\Modbus\IElecCylinderModbus.cs:17:        HwReturnData<ModbusRtuReturnData> Servo(ushort id, bool isServoOn);
+MtdElectricCylinder\Modbus\IElecCylinderModbus.cs:18:        HwReturnData<Dictionary<string, ModbusRtuReturnData>> Initial(ushort id);
+MtdElectricCylinder\Modbus\IElecCylinderModbus.cs:19:        HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePosition(ushort id, Dictionary<ElecCylinderSettingType, ushort> settingValue, Dictionary<ElecCylinderCtlType, bool> ctlValue);
+MtdElectricCylinder\Modbus\IElecCylinderModbus.cs:20:        HwReturnData<ModbusRtuReturnData> ClearError(ushort id);
+MtdElectricCylinder\Modbus\VirtualModbus.cs:14:    internal class VirtualModbus : AbsElecCylinderModbus
+MtdElectricCylinder\Modbus\VirtualModbus.cs:18:        public VirtualModbus(SerialPortSetting setting) : base(setting)
+MtdElectricCylinder\Modbus\VirtualModbus.cs:31:        public override HwReturnData<ModbusRtuReturnData> ClearError(ushort id)
+MtdElectricCylinder\Modbus\VirtualModbus.cs:33:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>() { Success = true };
+MtdElectricCylinder\Modbus\VirtualModbus.cs:60:        public override HwReturnData<Dictionary<string, ModbusRtuReturnData>> Initial(ushort id)
+MtdElectricCylinder\Modbus\VirtualModbus.cs:62:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>() { Success = true };
+MtdElectricCylinder\Modbus\VirtualModbus.cs:71:        public override HwReturnData<Dictionary<string, ModbusRtuReturnData>> MovePosition(ushort id, Dictionary<ElecCylinderSettingType, ushort> settingValue, Dictionary<ElecCylinderCtlType, bool> ctlValue)
+MtdElectricCylinder\Modbus\VirtualModbus.cs:73:            HwReturnData<Dictionary<string, ModbusRtuReturnData>> result = new HwReturnData<Dictionary<string, ModbusRtuReturnData>>();
+MtdElectricCylinder\Modbus\VirtualModbus.cs:114:        public override HwReturnData<ModbusRtuReturnData> Servo(ushort id, bool isServoOn)
+MtdElectricCylinder\Modbus\VirtualModbus.cs:116:            HwReturnData<ModbusRtuReturnData> result = new HwReturnData<ModbusRtuReturnData>() { Success = true };
+MtdElectricCylinder\Modbus\VirtualModbus.cs:148:                { ElecCylinderFuncType.Servo, new FuncMappingData(){ Address =  0x1605, ReadWrite = MtdModBus.WRITE} },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:149:                { ElecCylinderFuncType.Initial, new FuncMappingData() { Address = 0x1605, ReadWrite = MtdModBus.WRITE} },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:150:                { ElecCylinderFuncType.Motion, new FuncMappingData(){ Address = 0x1605, ReadWrite = MtdModBus.MULTIPLE_WRITE } },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:151:                { ElecCylinderFuncType.ClearError, new FuncMappingData() { Address = 0x1605, ReadWrite = MtdModBus.WRITE } },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:152:                { ElecCylinderFuncType.CurrPosition, new FuncMappingData() { Address = 0x160c, ReadWrite = MtdModBus.READ } },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:153:                { ElecCylinderFuncType.ReadError, new FuncMappingData() { Address = 0x160f, ReadWrite = MtdModBus.READ } },
+MtdElectricCylinder\Modbus\VirtualModbus.cs:154:                { ElecCylinderFuncType.StatusResponse, new FuncMappingData() { Address = 0x1611, ReadWrite = MtdModBus.READ } }
+MtdElectricCylinder\Modbus\VirtualModbus.cs:159:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderSettingType settingType, ushort value, bool isWrite, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\Modbus\VirtualModbus.cs:164:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, ushort value, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\Modbus\VirtualModbus.cs:169:        protected override HwReturnData<ModbusRtuReturnData> ParseResultData(ushort id, ushort[] response, ElecCylinderFuncType funcType, List<ushort> value, [CallerMemberName] string memberName = "")
+MtdElectricCylinder\MtdElectricCylinder.csproj:54:    <Compile Include="Modbus\AbsCylinderModbus.cs" />
+MtdElectricCylinder\MtdElectricCylinder.csproj:55:    <Compile Include="Modbus\ElecCylinderModbus.cs" />
+MtdElectricCylinder\MtdElectricCylinder.csproj:56:    <Compile Include="Modbus\IElecCylinderModbus.cs" />
+MtdElectricCylinder\MtdElectricCylinder.csproj:57:    <Compile Include="Modbus\VirtualModbus.cs" />
+MtdElectricCylinder\UserInterface\FormSetting.Designer.cs:50:            this.lblModbusId = new MtdLibrary.DisplayControl.Base.MtdViewLabel();
+MtdElectricCylinder\UserInterface\FormSetting.Designer.cs:266:            this.panelTop.Controls.Add(this.lblModbusId);
+MtdElectricCylinder\UserInterface\FormSetting.Designer.cs:277:            // lblModbusId
+MtdElectricCylinder\UserInterface\FormSetting.Designer.cs:279:            this.lblModbusId.Font = new System.Drawing.Font("敺株?甇??擃?, 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(136)));
 ```
 
+隨然囿於架構，沒辦法直接將該SharedLibraries拿來用，但根據你的觀察，他有值得整合進我們目前專案的潛力嗎?
