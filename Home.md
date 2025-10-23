@@ -88,12 +88,38 @@ SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並
 </div>
 </div>
 
-功能 | 寄存器範圍 (16進位地址) | 用途說明 | 來源頁碼
--- | -- | -- | --
-Cycle Status | 0x0000 | 顯示當前測試循環狀態（Idle / Running / Test Ended 等）。可監控是否被人工啟動。 | 📄 p.19
-Result Area | 0x0060 – 0x006F | 儲存最近一次測試的數值與結果，例如壓力、洩漏率、測試時間等。 | 📄 p.24
-Result Code | 0x006D | 測試結果代碼（0=未開始, 1=進行中, 2=PASS, 3=FAIL）。 | 📄 p.24
-Alarm Table | 0x00C8 – 0x00DB | 顯示當前警報與異常狀態。以 bitmask 顯示警報是否啟動。 | 📄 p.30–31
+
+功能 | 對應位址（Hex） | 說明
+-- | -- | --
+✅ 是否開始測試 | 0x0030 | Step code in progress：讀取 word 4 的 bit 5，若為 0 表示測試正在進行中
+✅ 是否完成測試 | 0x0030 | Step code in progress：讀取 word 4 的 bit 5，若為 1 表示測試已完成
+✅ 是否結果有效 | 0x0130 | Number of results in FIFO：FIFO 中是否有結果（可選擇性使用）
+  | 0x0020 | Last result：可讀取最近一次測試結果
+  | 0x0111 | Function bits：可用來判斷是否有異常或特殊狀態（視手冊定義）
+  | 0x9CB8（推定） | Alarm bitmask：若你有其他文件指出此位址，則可用來判斷是否有警報
+✅ 撈取測試結果 | 0x0020 | Last result：包含壓力、洩漏率、測試時間等結果資訊
+
+
+<hr>
+<h2>🧠 關鍵位元判斷邏輯（以 <code>0x0030</code> 為例）</h2>
+<pre><code class="language-csharp">// 讀取 Step code in progress（0x0030）
+ushort[] stepCode = modbusClient.ReadHoldingRegisters(0x0030, 12);
+
+// 判斷 EOC bit（word 4, bit 5）
+bool isTestFinished = (stepCode[4] &amp; (1 &lt;&lt; 5)) != 0;
+bool isTestRunning = (stepCode[4] &amp; (1 &lt;&lt; 5)) == 0;
+</code></pre>
+<hr>
+<h2>📘 補充說明</h2>
+<ul>
+<li><code>0x0030</code> 是你提供的表格中明確標示可讀的位址，用來監控測試流程進度。</li>
+<li><code>0x0020</code>（Last result）是你要撈取的結果區，包含測試值與狀態。</li>
+<li><code>0x0130</code>（Number of results in FIFO）可用來判斷是否有結果可讀，但不是必要條件。</li>
+<li><code>0x0111</code>（Function bits）與 <code>0x9CB8</code>（Alarm bitmask）視你手冊定義是否包含警報資訊。</li>
+</ul>
+<hr>
+<p>如果你希望我幫你把這些位址封裝成 <code>AteqRegisters.cs</code> 常數類別，或是整合進 <code>AteqStatusMonitor</code> 的邏輯，我可以幫你補上完整架構。要不要我們下一步來設計 <code>TryGetResult()</code> 的位元解析流程？</p>
+</body></html>
 
 四、監控與紀錄的邏輯流程
 
