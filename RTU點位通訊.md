@@ -39,6 +39,7 @@ fix: correct type mismatch in Modbus register read from ushort[] to int[]
 - Ensured compatibility with EasyModbus return type
 ```
 
----
 
-如果你希望我幫你把所有 Modbus 操作都封裝成型別安全的 `AteqRegisterReader` 類別，我可以幫你設計一個更穩定的架構。要不要我們下一步來做這個？
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23094319/SDK-Log-Capture-Tool.zip)
+
+
