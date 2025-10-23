@@ -74,6 +74,7 @@ SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並
 <hr data-start="505" data-end="508">
 <h3 data-start="510" data-end="531">二、Modbus RTU 通訊要點</h3>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+
 項目 | 說明
 -- | --
 協定類型 | Modbus RTU (RS-485 通訊)
@@ -82,4 +83,62 @@ SFIS 上傳：建議使用 REST API 或 FTP 等方式與 SFIS 系統對接，並
 主要功能碼 (Function Codes) | 03：讀取保持寄存器（Read Holding Registers）04：讀取輸入寄存器（Read Input Registers）06：寫入單一寄存器（Write Single Register）10：寫入多重寄存器（Write Multiple Registers）
 寄存器位址表示方式 | 文件中以 16 進位 表示（例如 0x0000）。傳輸時仍依 Modbus 標準處理。
 
+
+
 </div></div>
+
+<html><head></head><body>
+功能 | 寄存器範圍 (16進位地址) | 用途說明 | 來源頁碼
+-- | -- | -- | --
+Cycle Status | 0x0000 | 顯示當前測試循環狀態（Idle / Running / Test Ended 等）。可監控是否被人工啟動。 | 📄 p.19
+Result Area | 0x0060 – 0x006F | 儲存最近一次測試的數值與結果，例如壓力、洩漏率、測試時間等。 | 📄 p.24
+Result Code | 0x006D | 測試結果代碼（0=未開始, 1=進行中, 2=PASS, 3=FAIL）。 | 📄 p.24
+Alarm Table | 0x00C8 – 0x00DB | 顯示當前警報與異常狀態。以 bitmask 顯示警報是否啟動。 | 📄 p.30–31
+
+</body></html>
+
+四、監控與紀錄的邏輯流程
+
+定期讀取 Cycle Status (0x0000)
+
+若值為「Running」→ 測試正在進行。
+
+若變為「Idle」→ 測試可能結束。
+
+檢查 Result Code (0x006D)
+
+2 表示 PASS
+
+3 表示 FAIL
+
+其他值為未完成或異常。
+
+讀取 Result Area (0x0060–0x006F)
+
+包含測試壓力、洩漏率、測試時間等資料，用於記錄 log。
+
+讀取 Alarm Table (0x00C8–0x00DB)
+
+若 bitmask 中有啟動位元，表示有異常或警報。
+
+依照監控邏輯撈取結果並記錄於系統日誌或資料庫。
+
+五、Address Mapping 的應用彈性
+
+若僅針對 F620 並監控主要狀態與結果，可直接以寄存器地址呼叫，不需建立額外的 mapping table。
+
+若後續系統需支援多型號（如 F28、F28+），建議建立 address mapping table，以維護跨設備兼容性。
+
+若單機應用，可使用獨立函式方式映射，如 get_status()、get_result()、get_alarm() 等，保持結構清晰。
+
+六、後續工作建議
+
+確認設備實際通訊參數（Slave ID、Baud rate、Parity）。
+
+實測寄存器回應值，確定文件位址與實機一致。
+
+設計週期性輪詢邏輯，確保不干擾人工操作。
+
+校對 Alarm bitmask 對應意義，以正確標示 log 中異常原因。
+
+建立最小監控模板（建議每秒讀取：0x0000、0x006D、0x00C8）。
