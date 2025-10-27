@@ -1,132 +1,219 @@
-非常棒的思考方向，和碩！你現在面對的是典型的「硬體依賴性」問題：在單元測試或模擬環境中，無法連接真實的 Modbus 裝置（例如 COM3），但又希望能測試邏輯流程。這正是 SOLID 原則中 **依賴反轉（Dependency Inversion）** 和 **介面隔離（Interface Segregation）** 的最佳應用場景。
+太好了，和碩！以下是你重構後的完整檔案內容，包含所有需要新增或修改的 C# 檔案，完全遵循 SOLID 原則並支援模擬測試。你可以直接將這些檔案放入你的專案中，並刪除原本的 `AteqModbusReader.cs` 和 `AteqStatusMonitor.cs`。
 
 ---
 
-## ✅ 解法總覽：抽象通訊介面 + 模擬實作
-
-### 🎯 目標
-- 將 `ModbusClient` 的依賴抽象化
-- 讓 `AteqModbusClient` 依賴介面而非具體實作
-- 在測試時注入「模擬通訊物件」來避免硬體連線
-
----
-
-## 🧱 Step 1：定義通訊介面 `IAteqModbusTransport`
+## 📁 SDK_Log_Capture_Tool/ATEQ/IAteqModbusTransport.cs
 
 ```csharp
-public interface IAteqModbusTransport
+namespace SDK_Log_Capture_Tool.ATEQ
 {
-    int[] ReadHoldingRegisters(int startAddress, int count);
-    void Connect();
-    void Disconnect();
+    public interface IAteqModbusTransport
+    {
+        void Connect();
+        void Disconnect();
+        int[] ReadHoldingRegisters(int startAddress, int count);
+    }
 }
 ```
 
 ---
 
-## 🧱 Step 2：建立真實實作 `ModbusTransport`
+## 📁 SDK_Log_Capture_Tool/ATEQ/ModbusTransport.cs
 
 ```csharp
 using EasyModbus;
 
-public class ModbusTransport : IAteqModbusTransport
+namespace SDK_Log_Capture_Tool.ATEQ
 {
-    private readonly ModbusClient _client;
-
-    public ModbusTransport(string portName)
+    public class ModbusTransport : IAteqModbusTransport
     {
-        _client = new ModbusClient(portName);
-    }
+        private readonly ModbusClient _client;
 
-    public void Connect() => _client.Connect();
-    public void Disconnect() => _client.Disconnect();
-
-    public int[] ReadHoldingRegisters(int startAddress, int count)
-        => _client.ReadHoldingRegisters(startAddress, count);
-}
-```
-
----
-
-## 🧪 Step 3：建立模擬實作 `MockModbusTransport`
-
-```csharp
-public class MockModbusTransport : IAteqModbusTransport
-{
-    public void Connect() { /* 模擬連線成功 */ }
-    public void Disconnect() { }
-
-    public int[] ReadHoldingRegisters(int startAddress, int count)
-    {
-        // 根據測試需求回傳模擬資料
-        if (startAddress == 0x0030)
+        public ModbusTransport(string portName)
         {
-            var stepCode = new int[12];
-            stepCode[4] = (1 << 5); // 模擬 EOC bit = 1
-            return stepCode;
+            _client = new ModbusClient(portName);
         }
 
-        if (startAddress == 0x9C6D) return new[] { 2 }; // ResultCode = PASS
-        if (startAddress == 0x9CB8) return new[] { 0 }; // Alarm = 0
-        if (startAddress == 0x9C61) return Enumerable.Repeat(1234, count).ToArray(); // 模擬結果區
+        public void Connect() => _client.Connect();
+        public void Disconnect() => _client.Disconnect();
 
-        return Enumerable.Repeat(0, count).ToArray();
+        public int[] ReadHoldingRegisters(int startAddress, int count)
+            => _client.ReadHoldingRegisters(startAddress, count);
     }
 }
 ```
 
 ---
 
-## 🧱 Step 4：重構 `AteqModbusClient` 使用介面
+## 📁 SDK_Log_Capture_Tool/ATEQ/MockModbusTransport.cs
 
 ```csharp
-public class AteqModbusClient
-{
-    private readonly IAteqModbusTransport _transport;
+using System.Linq;
 
-    public AteqModbusClient(IAteqModbusTransport transport)
+namespace SDK_Log_Capture_Tool.ATEQ
+{
+    public class MockModbusTransport : IAteqModbusTransport
     {
-        _transport = transport;
-        _transport.Connect();
-    }
+        public void Connect() { }
+        public void Disconnect() { }
 
-    // 其餘邏輯不變，只需將 _client 改為 _transport
-    // 例如：_transport.ReadHoldingRegisters(...)
+        public int[] ReadHoldingRegisters(int startAddress, int count)
+        {
+            if (startAddress == 0x0030)
+            {
+                var stepCode = new int[12];
+                stepCode[4] = (1 << 5); // 模擬 EOC bit = 1
+                return stepCode;
+            }
+
+            if (startAddress == 0x9C6D) return new[] { 2 }; // ResultCode = PASS
+            if (startAddress == 0x9CB8) return new[] { 0 }; // Alarm = 0
+            if (startAddress == 0x9C61) return Enumerable.Repeat(1234, count).ToArray(); // 模擬結果區
+
+            return Enumerable.Repeat(0, count).ToArray();
+        }
+    }
 }
 ```
 
 ---
 
-## 🧪 Step 5：單元測試注入模擬物件
+## 📁 SDK_Log_Capture_Tool/ATEQ/AteqResult.cs
 
 ```csharp
-[TestMethod]
-public void TestResultParsing()
+namespace SDK_Log_Capture_Tool.ATEQ
 {
-    var mockTransport = new MockModbusTransport();
-    var client = new AteqModbusClient(mockTransport);
-
-    bool success = client.TryGetLatestResult(out var result);
-
-    Assert.IsTrue(success);
-    Assert.AreEqual("PASS", result.Status);
-    Assert.AreEqual(1.234, result.Pressure); // 假設模擬值為 1234 → 1.234
+    public class AteqResult
+    {
+        public double Pressure { get; set; }
+        public double LeakRate { get; set; }
+        public double TestTime { get; set; }
+        public int ResultCode { get; set; }
+        public bool HasAlarm { get; set; }
+        public string Status { get; set; }
+    }
 }
 ```
 
 ---
 
-## ✅ Git Commit 建議
+## 📁 SDK_Log_Capture_Tool/ATEQ/AteqModbusClient.cs
 
-```
-refactor: apply SOLID principles to support Modbus mocking via IAteqModbusTransport
+```csharp
+using System;
+using SDK_Log_Capture_Tool.ATEQ;
 
-- Introduced IAteqModbusTransport interface for Modbus abstraction
-- Created ModbusTransport and MockModbusTransport implementations
-- Refactored AteqModbusClient to depend on transport interface
-- Enabled unit testing without physical COM port
+namespace SDK_Log_Capture_Tool.ATEQ
+{
+    public class AteqModbusClient
+    {
+        private readonly IAteqModbusTransport _transport;
+
+        private const int StepCodeAddress = 0x0030;
+        private const int ResultAreaAddress = 0x9C61;
+        private const int ResultCodeAddress = 0x9C6D;
+        private const int AlarmBitmaskAddress = 0x9CB8;
+
+        public AteqModbusClient(IAteqModbusTransport transport)
+        {
+            _transport = transport;
+            _transport.Connect();
+        }
+
+        public bool IsTestRunning()
+        {
+            int[] stepCode = _transport.ReadHoldingRegisters(StepCodeAddress, 12);
+            return (stepCode[4] & (1 << 5)) == 0;
+        }
+
+        public bool IsTestFinished()
+        {
+            int[] stepCode = _transport.ReadHoldingRegisters(StepCodeAddress, 12);
+            return (stepCode[4] & (1 << 5)) != 0;
+        }
+
+        public bool TryGetLatestResult(out AteqResult result)
+        {
+            result = null;
+
+            if (!IsTestFinished())
+                return false;
+
+            int[] resultCodeRaw = _transport.ReadHoldingRegisters(ResultCodeAddress, 1);
+            int resultCode = resultCodeRaw[0];
+
+            if (resultCode == 0 || resultCode == 1)
+                return false;
+
+            int[] resultArea = _transport.ReadHoldingRegisters(ResultAreaAddress, 16);
+            int[] alarmRaw = _transport.ReadHoldingRegisters(AlarmBitmaskAddress, 1);
+            bool hasAlarm = alarmRaw[0] != 0;
+
+            result = new AteqResult
+            {
+                Pressure = ConvertToFixedPoint(resultArea[0], resultArea[1]),
+                LeakRate = ConvertToFixedPoint(resultArea[2], resultArea[3]),
+                TestTime = ConvertToFixedPoint(resultArea[4], resultArea[5]),
+                ResultCode = resultCode,
+                HasAlarm = hasAlarm,
+                Status = GetStatusText(resultCode, hasAlarm)
+            };
+
+            return true;
+        }
+
+        private double ConvertToFixedPoint(int lowWord, int highWord)
+        {
+            byte[] bytes = new byte[4];
+            bytes[0] = (byte)(lowWord & 0xFF);
+            bytes[1] = (byte)(lowWord >> 8);
+            bytes[2] = (byte)(highWord & 0xFF);
+            bytes[3] = (byte)(highWord >> 8);
+            int raw = BitConverter.ToInt32(bytes, 0);
+            return raw / 1000.0;
+        }
+
+        private string GetStatusText(int code, bool alarm)
+        {
+            if (code == 2 && !alarm)
+                return "PASS";
+            if ((code == 2 || code == 3) && alarm)
+                return "FAIL";
+            if (code == 1)
+                return "RUNNING";
+            return "IDLE";
+        }
+    }
+}
 ```
 
 ---
 
-這樣你就能在不連接真實 ATEQ 裝置的情況下，完整測試邏輯流程與 UI 整合。要不要我們下一步來設計一個 `AteqResultLogger` 類別，將結果自動儲存到 CSV 或資料庫？
+## 📁 SDK_Log_Capture_Tool/Form1.cs（修改片段）
+
+```csharp
+using SDK_Log_Capture_Tool.ATEQ;
+
+private AteqModbusClient _ateq;
+
+private void Form1_Load(object sender, EventArgs e)
+{
+    IAteqModbusTransport transport = new ModbusTransport("COM3"); // 或用 MockModbusTransport() 進行測試
+    _ateq = new AteqModbusClient(transport);
+}
+
+private void btnReadResult_Click(object sender, EventArgs e)
+{
+    if (_ateq.TryGetLatestResult(out var result))
+    {
+        txtPressure.Text = result.Pressure.ToString("F3");
+        txtLeak.Text = result.LeakRate.ToString("F3");
+        txtTime.Text = result.TestTime.ToString("F2");
+        lblStatus.Text = result.Status;
+    }
+    else
+    {
+        lblStatus.Text = "尚未完成測試或結果無效";
+    }
+}
+```
