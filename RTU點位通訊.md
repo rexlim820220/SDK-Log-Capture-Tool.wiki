@@ -160,3 +160,8 @@ namespace SDK_Log_Capture_Tool.ATEQ
     Clean up unused event handlers:
     Removed outdated and unused Click event handlers for various labels.
 ```
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23160137/SDK-Log-Capture-Tool.zip)
+
+
+
