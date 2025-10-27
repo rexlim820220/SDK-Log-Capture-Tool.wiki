@@ -52,5 +52,6 @@ transport.Connect();                                           // ✅ 正確
 - Removed invalid method calls on AteqModbusClient
 </code></pre>
 <hr>
-<p>如果你希望我幫你掃描整個專案找出所有誤用 <code>AteqModbusClient</code> 的地方，我可以幫你列出搜尋關鍵字與建議替換方式。要不要我們下一步來做這個？</p>
+<p>謝謝Eisley提醒～可能我新增太快沒注意到顏色標示，之後我會再多留意！如果大家有看到標錯的也可以幫忙調整一下，讓行事曆更清楚好用～</p>
 </body></html>
+
