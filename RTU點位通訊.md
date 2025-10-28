@@ -168,4 +168,14 @@ enhancement: show error dialog when Modbus is not initialized and clear ISN inpu
 
 ---
 
-如果你希望這個錯誤提示更具備診斷資訊（例如顯示目前的 COM port 或是否為模擬模式），我也可以幫你擴充提示內容。要不要我們來設計一個 `ShowError(string message)` 的共用方法？
+因為我在`Form.Designer.cs`內這樣綁訂了呼叫MessageBox.show()的函式:
+```
+
+            this.txtISNATEQ.Location = new System.Drawing.Point(238, 37);
+            this.txtISNATEQ.Name = "txtISNATEQ";
+            this.txtISNATEQ.Size = new System.Drawing.Size(229, 29);
+            this.txtISNATEQ.TabIndex = 1;
+            this.txtISNATEQ.TextChanged += new System.EventHandler(this.CheckTextBoxes); //呼叫MessageBox.show()的函式
+```
+所以當我在輸入this.txtISNATEQ而觸發了Exception的條件時，他會跳出兩次(根據this.txtISNATEQ.TextChanged)的邏輯。
+我確實是需要在this.txtISNATEQ.TextChanged改變時觸發MessageBox.show()，但我只希望觸發一次，我有什麼方法可以改善呼叫MessageBox.show()的函式?
