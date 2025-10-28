@@ -282,15 +282,7 @@ feat: add dictionary dump utility using foreach loop
 
 ---
 
-你在上面的Dictionary初始範例中，用了常數值來模擬我們實際讀出的值:
+feat: simulate test data using random values in Dictionary<string, double>
 
-```
-Dictionary<string, double> data = new Dictionary<string, double>
-{
-    { "Pressure", 1.234 }, //改成亂數
-    { "LeakRate", 0.056 }, //改成亂數
-    { "TestTime", 12.5 }   //改成亂數
-};
-```
-
-我想問可以不可以請你用亂數模擬的方式，將`1.234`、`0.056`和`12.5`每次都改成不同的亂數?
+- Replaced fixed values with randomized pressure, leak rate, and test time
+- Added formatted output with three decimal places
