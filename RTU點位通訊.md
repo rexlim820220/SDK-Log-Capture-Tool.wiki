@@ -1,97 +1,69 @@
-完全明白了，和碩！你要我修正的是 `ModbusTransport.cs` 這隻檔案，因為它目前在編譯時出現錯誤，主要原因是：
+經過你的修改後，目前建置上沒有任何問題了。但是可能因為我的Form.cs沒有正確的呼叫初始類別，所以當我在執行時，他會觸發「System.IO.IOException: '通訊埠 'COM3' 不存在。'
+」的錯誤:
 
-- 沒有正確引用 EasyModbus 的 `ModbusClient` 類別
-- 建構子與方法使用上有誤（例如錯誤地使用 `AteqModbusClient`）
-- 沒有正確實作 `IAteqModbusTransport` 介面
-
-我來幫你完整修正這隻檔案，並確保它能正確包裝 EasyModbus 的功能，支援 `Connect()`、`Disconnect()`、`ReadHoldingRegisters()` 等方法。
-
----
-
-## ✅ 修正後的 `ModbusTransport.cs`
-
-```csharp
-using EasyModbus;
-using System;
-
-namespace SDK_Log_Capture_Tool.ATEQ
+```
+namespace SDK_Log_Capture_Tool
 {
-    public class ModbusTransport : IAteqModbusTransport
+    public partial class SDK_Log_Capturer : Form
     {
-        private readonly ModbusClient _client;
+        private AteqModbusClient _monitor;
 
-        public ModbusTransport(string portName)
+        public SDK_Log_Capturer()
         {
-            if (string.IsNullOrWhiteSpace(portName))
-                throw new ArgumentException("Port name cannot be null or empty.", nameof(portName));
-
-            _client = new ModbusClient(portName);
+            InitializeComponent();
+            IAteqModbusTransport transport = new ModbusTransport("COM3");
+            var client = new AteqModbusClient(transport);
         }
 
-        public void Connect()
+        private void F620_UploadSFIS_Click(object sender, EventArgs e)
         {
-            if (!_client.Connected)
-                _client.Connect();
+            try
+            {
+                string isn = txtISNATEQ.Text.Trim();
+                string startTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Trim();
+                string pressure = txtPressureATEQ.Text.Trim();
+                string leak = txtLeakATEQ.Text.Trim();
+                string status = txtStatusATEQ.Text.Trim();
+
+                if (!string.IsNullOrEmpty(isn))
+                {
+                    dgvFIFOATEQ.Rows.Add(isn, startTime, pressure, leak, status);
+                    txtISNATEQ.Clear();
+                    txtPressureATEQ.Clear();
+                    txtLeakATEQ.Clear();
+                    txtStatusATEQ.Clear();
+                    btn_upload_SFIS.Enabled = false;
+                }
+            }
+            catch (Exception)
+            {
+            }
         }
-
-        public void Disconnect()
+        ...
+		private void CheckTextBoxes(object sender, EventArgs e)
         {
-            if (_client.Connected)
-                _client.Disconnect();
-        }
-
-        public int[] ReadHoldingRegisters(int startAddress, int count)
-        {
-            if (!_client.Connected)
-                throw new InvalidOperationException("Modbus client is not connected.");
-
-            return _client.ReadHoldingRegisters(startAddress, count);
+            bool allFilled = !string.IsNullOrEmpty(txtISNATEQ.Text) &&
+                     !string.IsNullOrEmpty(txtPressureATEQ.Text) &&
+                     !string.IsNullOrEmpty(txtLeakATEQ.Text) &&
+                     !string.IsNullOrEmpty(txtStatusATEQ.Text);
+            btn_upload_SFIS.Enabled = allFilled;
+            // 讀取Modbus區塊
+            try
+            {
+                if (_monitor.TryGetResult(out var result))
+                {
+                    txtPressureATEQ.Text = result.Parameters["Pressure"].ToString("F3");
+                    txtLeakATEQ.Text = result.Parameters["LeakRate"].ToString("F3");
+                    txtStatusATEQ.Text = result.Status;
+                }
+            }
+            catch (Exception ex)
+            {
+                txtPressureATEQ.Text = $"Read Failed: {ex.Message}";
+            }
         }
     }
 }
 ```
 
----
-
-## ✅ 編譯與執行確認
-
-這段程式碼會正確：
-
-- 使用 EasyModbus 的 `ModbusClient`
-- 實作 `IAteqModbusTransport` 介面
-- 支援 COM port 初始化與連線檢查
-- 在未連線時避免讀取暫存器造成例外
-
----
-
-## ✅ NuGet 套件安裝提醒
-
-請確認你的專案已安裝：
-
-```bash
-Install-Package EasyModbusTCP.NET
-```
-
-或在 `.csproj` 中加入：
-
-```xml
-<ItemGroup>
-  <PackageReference Include="EasyModbusTCP.NET" Version="5.0.0" />
-</ItemGroup>
-```
-
----
-
-## ✅ Git Commit 建議
-
-```
-fix: correct ModbusTransport implementation using EasyModbus ModbusClient
-
-- Added proper reference to EasyModbusTCP.NET
-- Implemented Connect, Disconnect, and ReadHoldingRegisters with connection checks
-- Ensured compatibility with IAteqModbusTransport interface
-```
-
----
-
-如果你希望我幫你補上 `MockModbusTransport.cs` 的測試版本或 `AteqModbusClient.cs` 的使用範例，我可以繼續幫你補齊。要不要我們下一步來設計單元測試用的 `MockModbusTransport`？
+不曉得你方便幫我修正Form.cs的內容嗎?
