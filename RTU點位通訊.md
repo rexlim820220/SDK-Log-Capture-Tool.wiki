@@ -114,3 +114,58 @@ namespace SDK_Log_Capture_Tool
 <hr>
 <p>如果你希望我幫你補上 <code>MockModbusTransport</code> 的擴充邏輯（例如模擬不同結果代碼或警報），我可以幫你設計一個可參數化的模擬器。要不要我們下一步來做這個？</p>
 </body></html>
+
+你說得完全正確，和碩！在 .NET Windows Forms 中，確實可以使用 `MessageBox.Show()` 來彈出錯誤提示視窗。你想要的效果是：
+
+1. 顯示一個錯誤對話框，內容為「Modbus 未初始化」
+2. 清除 `txtISNATEQ.Text`
+
+---
+
+## ✅ 修改建議
+
+請將原本的這段：
+
+```csharp
+if (_monitor == null)
+{
+    txtPressureATEQ.Text = "Modbus 未初始化";
+    return;
+}
+```
+
+改成這樣：
+
+```csharp
+if (_monitor == null)
+{
+    MessageBox.Show("Modbus 未初始化", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    txtISNATEQ.Clear();
+    return;
+}
+```
+
+---
+
+## 🧠 說明
+
+- `MessageBox.Show(...)` 是標準的錯誤提示方式
+- `"錯誤"` 是視窗標題
+- `MessageBoxButtons.OK` 表示只有一個「確定」按鈕
+- `MessageBoxIcon.Error` 會顯示紅色錯誤圖示
+- `txtISNATEQ.Clear()` 是清除輸入欄位的簡潔寫法
+
+---
+
+## ✅ Git Commit 建議
+
+```
+enhancement: show error dialog when Modbus is not initialized and clear ISN input
+
+- Replaced inline error message with MessageBox.Show
+- Cleared txtISNATEQ.Text when Modbus is unavailable
+```
+
+---
+
+如果你希望這個錯誤提示更具備診斷資訊（例如顯示目前的 COM port 或是否為模擬模式），我也可以幫你擴充提示內容。要不要我們來設計一個 `ShowError(string message)` 的共用方法？
