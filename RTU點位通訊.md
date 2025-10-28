@@ -230,4 +230,56 @@ fix: prevent duplicate MessageBox popups on txtISNATEQ.TextChanged
 
 ---
 
-假設我在C#內有一個型態為'System.Collections.Generic.Dictionary<string, double>的變數，我想要用Console.WriteLine()印出它的內容，你有什麼適合在不知道他的索引值也能地回印出所有key和value的方法嗎?
+當然有，和碩！在 C# 中，如果你有一個 `Dictionary<string, double>`，你可以使用 `foreach` 迴圈來逐一列印所有的鍵值對，不需要知道索引值。這是最簡潔且語意清楚的方式。
+
+---
+
+## ✅ 範例程式碼
+
+```csharp
+Dictionary<string, double> data = new Dictionary<string, double>
+{
+    { "Pressure", 1.234 },
+    { "LeakRate", 0.056 },
+    { "TestTime", 12.5 }
+};
+
+foreach (var kvp in data)
+{
+    Console.WriteLine($"{kvp.Key}: {kvp.Value}");
+}
+```
+
+---
+
+## 🧠 說明
+
+- `kvp` 是 `KeyValuePair<string, double>` 的簡寫
+- `kvp.Key` 是字典的鍵（例如 `"Pressure"`）
+- `kvp.Value` 是對應的值（例如 `1.234`）
+- `$"{...}"` 是字串插值語法，可讀性高且效能佳
+
+---
+
+## ✅ 額外技巧：格式化數值
+
+如果你想讓數值顯示三位小數，可以這樣寫：
+
+```csharp
+Console.WriteLine($"{kvp.Key}: {kvp.Value:F3}");
+```
+
+---
+
+## ✅ Git Commit 建議（如果你要加進專案）
+
+```
+feat: add dictionary dump utility using foreach loop
+
+- Prints all key-value pairs from Dictionary<string, double>
+- Supports formatted output with three decimal places
+```
+
+---
+
+如果你希望這段邏輯封裝成一個 `PrintDictionary(Dictionary<string, double> dict)` 的共用方法，我可以幫你補上。要不要我們來做這個？
