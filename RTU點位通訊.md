@@ -1,7 +1,20 @@
-經過你的修改後，目前建置上沒有任何問題了。但是可能因為我的Form.cs沒有正確的呼叫初始類別，所以當我在執行時，他會觸發「System.IO.IOException: '通訊埠 'COM3' 不存在。'
-」的錯誤:
+<html><head></head><body><p>當然可以，和碩！你目前的程式執行錯誤是因為 <code>COM3</code> 不存在於執行環境中，而 <code>ModbusTransport("COM3")</code> 在建構時就會嘗試連線，導致 <code>System.IO.IOException</code>。此外，你在 <code>SDK_Log_Capturer()</code> 建構子中建立了 <code>client</code> 卻沒有指定給 <code>_monitor</code> 欄位，導致後續 <code>CheckTextBoxes()</code> 呼叫 <code>_monitor.TryGetResult()</code> 時 <code>_monitor</code> 為 null。</p>
+<hr>
+<h2>✅ 修正方向總覽</h2>
 
-```
+問題 | 修正方式
+-- | --
+COM port 不存在 | 延遲連線，或在開發環境中使用 MockModbusTransport
+_monitor 未初始化 | 將 AteqModbusClient 實例指定給 _monitor
+測試環境需要模擬 | 支援切換真實與模擬通訊物件
+
+
+<hr>
+<h2>✅ 建議改法：Form.cs（完整修正）</h2>
+<pre><code class="language-csharp">using SDK_Log_Capture_Tool.ATEQ;
+using System;
+using System.Windows.Forms;
+
 namespace SDK_Log_Capture_Tool
 {
     public partial class SDK_Log_Capturer : Form
@@ -11,8 +24,22 @@ namespace SDK_Log_Capture_Tool
         public SDK_Log_Capturer()
         {
             InitializeComponent();
-            IAteqModbusTransport transport = new ModbusTransport("COM3");
-            var client = new AteqModbusClient(transport);
+
+            try
+            {
+                // ✅ 建議：開發環境使用模擬通訊，正式環境使用 COM port
+#if DEBUG
+                IAteqModbusTransport transport = new MockModbusTransport();
+#else
+                IAteqModbusTransport transport = new ModbusTransport("COM3");
+#endif
+                _monitor = new AteqModbusClient(transport);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Modbus 初始化失敗：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _monitor = null;
+            }
         }
 
         private void F620_UploadSFIS_Click(object sender, EventArgs e)
@@ -35,25 +62,33 @@ namespace SDK_Log_Capture_Tool
                     btn_upload_SFIS.Enabled = false;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                MessageBox.Show($"上傳失敗：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        ...
-		private void CheckTextBoxes(object sender, EventArgs e)
+
+        private void CheckTextBoxes(object sender, EventArgs e)
         {
-            bool allFilled = !string.IsNullOrEmpty(txtISNATEQ.Text) &&
-                     !string.IsNullOrEmpty(txtPressureATEQ.Text) &&
-                     !string.IsNullOrEmpty(txtLeakATEQ.Text) &&
-                     !string.IsNullOrEmpty(txtStatusATEQ.Text);
+            bool allFilled = !string.IsNullOrEmpty(txtISNATEQ.Text) &amp;&amp;
+                             !string.IsNullOrEmpty(txtPressureATEQ.Text) &amp;&amp;
+                             !string.IsNullOrEmpty(txtLeakATEQ.Text) &amp;&amp;
+                             !string.IsNullOrEmpty(txtStatusATEQ.Text);
             btn_upload_SFIS.Enabled = allFilled;
-            // 讀取Modbus區塊
+
+            // ✅ 讀取 Modbus 區塊
+            if (_monitor == null)
+            {
+                txtPressureATEQ.Text = "Modbus 未初始化";
+                return;
+            }
+
             try
             {
-                if (_monitor.TryGetResult(out var result))
+                if (_monitor.TryGetLatestResult(out var result))
                 {
-                    txtPressureATEQ.Text = result.Parameters["Pressure"].ToString("F3");
-                    txtLeakATEQ.Text = result.Parameters["LeakRate"].ToString("F3");
+                    txtPressureATEQ.Text = result.Pressure.ToString("F3");
+                    txtLeakATEQ.Text = result.LeakRate.ToString("F3");
                     txtStatusATEQ.Text = result.Status;
                 }
             }
@@ -64,6 +99,18 @@ namespace SDK_Log_Capture_Tool
         }
     }
 }
-```
+</code></pre>
+<hr>
+<h2>✅ 額外建議：環境切換方式</h2>
+<p>你可以在 <code>Properties &gt; Build</code> 中設定 <code>DEBUG</code> 或 <code>RELEASE</code> 模式，讓程式自動切換使用 <code>MockModbusTransport</code> 或 <code>ModbusTransport("COM3")</code>，避免開發時誤觸硬體。</p>
+<hr>
+<h2>✅ Git Commit 建議</h2>
+<pre><code>fix: initialize AteqModbusClient correctly and support mock transport in development mode
 
-不曉得你方便幫我修正Form.cs的內容嗎?
+- Assigned AteqModbusClient to _monitor field
+- Added conditional transport selection for DEBUG vs RELEASE
+- Handled COM port initialization errors gracefully
+</code></pre>
+<hr>
+<p>如果你希望我幫你補上 <code>MockModbusTransport</code> 的擴充邏輯（例如模擬不同結果代碼或警報），我可以幫你設計一個可參數化的模擬器。要不要我們下一步來做這個？</p>
+</body></html>
