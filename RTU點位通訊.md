@@ -230,4 +230,4 @@ fix: prevent duplicate MessageBox popups on txtISNATEQ.TextChanged
 
 ---
 
-如果你希望這個錯誤提示能在 UI 上也同步顯示（例如在狀態列或 Label），我可以幫你補上 `lblStatusATEQ.Text = "Modbus 未初始化"` 的同步更新。要不要我們一起來設計一個 `ShowError(string message)` 共用方法來統一錯誤顯示？
+假設我在C#內有一個型態為'System.Collections.Generic.Dictionary<string, double>的變數，我想要用Console.WriteLine()印出它的內容，你有什麼適合在不知道他的索引值也能地回印出所有key和value的方法嗎?
