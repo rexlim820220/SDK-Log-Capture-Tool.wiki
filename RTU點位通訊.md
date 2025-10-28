@@ -168,14 +168,66 @@ enhancement: show error dialog when Modbus is not initialized and clear ISN inpu
 
 ---
 
-因為我在`Form.Designer.cs`內這樣綁訂了呼叫MessageBox.show()的函式:
+你觀察得非常精準，和碩！這個「跳出兩次 MessageBox」的問題，通常是因為：
+
+- `TextChanged` 事件在輸入每個字元時都會觸發一次
+- 而你在 `CheckTextBoxes()` 中的錯誤條件（例如 `_monitor == null`）每次都成立
+- 所以 `MessageBox.Show()` 被重複呼叫
+
+---
+
+## ✅ 解法：加入「防重複觸發」機制
+
+你可以使用一個旗標（例如 `bool _hasShownModbusError`）來記錄是否已經顯示過錯誤視窗，避免重複彈出。
+
+---
+
+## 🧱 修改建議：Form.cs
+
+### 🔹 Step 1：新增欄位
+
+```csharp
+private bool _hasShownModbusError = false;
 ```
 
-            this.txtISNATEQ.Location = new System.Drawing.Point(238, 37);
-            this.txtISNATEQ.Name = "txtISNATEQ";
-            this.txtISNATEQ.Size = new System.Drawing.Size(229, 29);
-            this.txtISNATEQ.TabIndex = 1;
-            this.txtISNATEQ.TextChanged += new System.EventHandler(this.CheckTextBoxes); //呼叫MessageBox.show()的函式
+### 🔹 Step 2：修改 `CheckTextBoxes()` 中的錯誤處理邏輯
+
+```csharp
+if (_monitor == null)
+{
+    if (!_hasShownModbusError)
+    {
+        MessageBox.Show("Modbus 未初始化", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        txtISNATEQ.Clear();
+        _hasShownModbusError = true;
+    }
+    return;
+}
 ```
-所以當我在輸入this.txtISNATEQ而觸發了Exception的條件時，他會跳出兩次(根據this.txtISNATEQ.TextChanged)的邏輯。
-我確實是需要在this.txtISNATEQ.TextChanged改變時觸發MessageBox.show()，但我只希望觸發一次，我有什麼方法可以改善呼叫MessageBox.show()的函式?
+
+---
+
+## ✅ 額外建議：何時重置旗標？
+
+如果你在某個時機點（例如重新初始化 Modbus）希望再次顯示錯誤提示，可以在那裡重設：
+
+```csharp
+_hasShownModbusError = false;
+```
+
+例如在 `Form_Load()` 或 `ReconnectModbus()` 中。
+
+---
+
+## ✅ Git Commit 建議
+
+```
+fix: prevent duplicate MessageBox popups on txtISNATEQ.TextChanged
+
+- Added _hasShownModbusError flag to suppress repeated error dialogs
+- Ensured MessageBox.Show only triggers once per session
+```
+
+---
+
+如果你希望這個錯誤提示能在 UI 上也同步顯示（例如在狀態列或 Label），我可以幫你補上 `lblStatusATEQ.Text = "Modbus 未初始化"` 的同步更新。要不要我們一起來設計一個 `ShowError(string message)` 共用方法來統一錯誤顯示？
