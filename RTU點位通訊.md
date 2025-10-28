@@ -282,4 +282,15 @@ feat: add dictionary dump utility using foreach loop
 
 ---
 
-如果你希望這段邏輯封裝成一個 `PrintDictionary(Dictionary<string, double> dict)` 的共用方法，我可以幫你補上。要不要我們來做這個？
+你在上面的Dictionary初始範例中，用了常數值來模擬我們實際讀出的值:
+
+```
+Dictionary<string, double> data = new Dictionary<string, double>
+{
+    { "Pressure", 1.234 }, //改成亂數
+    { "LeakRate", 0.056 }, //改成亂數
+    { "TestTime", 12.5 }   //改成亂數
+};
+```
+
+我想問可以不可以請你用亂數模擬的方式，將`1.234`、`0.056`和`12.5`每次都改成不同的亂數?
