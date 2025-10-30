@@ -289,3 +289,4 @@ feat: simulate test data using random values in Dictionary<string, double>
 
 [SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23182062/SDK-Log-Capture-Tool.zip)
 
+<img width="841" height="364" alt="{A16FDEFF-DC1A-44C2-95DA-25BCB5A3D55F}" src="https://github.com/user-attachments/assets/d2e42e3d-4471-48ff-85cf-b205f8aa7cb0" />
