@@ -287,3 +287,9 @@ feat: simulate test data using random values in Dictionary<string, double>
 - Replaced fixed values with randomized pressure, leak rate, and test time
 - Added formatted output with three decimal places
 
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23247962/SDK-Log-Capture-Tool.zip)
+
+```
+feat: Add Modbus RTU communication settings
+- Configure Baudrate, Parity, and StopBits for the Modbus client to ensure proper RTU communication.
+```
