@@ -107,189 +107,22 @@ namespace SDK_Log_Capture_Tool
 <h2>✅ Git Commit 建議</h2>
 <pre><code>fix: initialize AteqModbusClient correctly and support mock transport in development mode
 
-- Assigned AteqModbusClient to _monitor field
-- Added conditional transport selection for DEBUG vs RELEASE
-- Handled COM port initialization errors gracefully
-</code></pre>
-<hr>
-<p>如果你希望我幫你補上 <code>MockModbusTransport</code> 的擴充邏輯（例如模擬不同結果代碼或警報），我可以幫你設計一個可參數化的模擬器。要不要我們下一步來做這個？</p>
-</body></html>
-
-你說得完全正確，和碩！在 .NET Windows Forms 中，確實可以使用 `MessageBox.Show()` 來彈出錯誤提示視窗。你想要的效果是：
-
-1. 顯示一個錯誤對話框，內容為「Modbus 未初始化」
-2. 清除 `txtISNATEQ.Text`
-
----
-
-## ✅ 修改建議
-
-請將原本的這段：
-
-```csharp
-if (_monitor == null)
-{
-    txtPressureATEQ.Text = "Modbus 未初始化";
-    return;
-}
-```
-
-改成這樣：
-
-```csharp
-if (_monitor == null)
-{
-    MessageBox.Show("Modbus 未初始化", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    txtISNATEQ.Clear();
-    return;
-}
-```
-
----
-
-## 🧠 說明
-
-- `MessageBox.Show(...)` 是標準的錯誤提示方式
-- `"錯誤"` 是視窗標題
-- `MessageBoxButtons.OK` 表示只有一個「確定」按鈕
-- `MessageBoxIcon.Error` 會顯示紅色錯誤圖示
-- `txtISNATEQ.Clear()` 是清除輸入欄位的簡潔寫法
-
----
-
-## ✅ Git Commit 建議
+我是用C#撰寫我的專案的。在我的專案中，我用了"DEBUG"這個旗標來切換正式的執行環境和開發偵錯環境。以下是目前專案中所有包含"DEBUG"字樣的內容:
 
 ```
-enhancement: show error dialog when Modbus is not initialized and clear ISN input
-
-- Replaced inline error message with MessageBox.Show
-- Cleared txtISNATEQ.Text when Modbus is unavailable
+Form1.cs:16:#if DEBUG
+Form1.cs:60:#if DEBUG
+Properties\Resources.Designer.cs:22:    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+SDK-Log-Capture-Tool.csproj:5:    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+SDK-Log-Capture-Tool.csproj:16:  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+SDK-Log-Capture-Tool.csproj:18:    <DebugSymbols>true</DebugSymbols>
+SDK-Log-Capture-Tool.csproj:19:    <DebugType>full</DebugType>
+SDK-Log-Capture-Tool.csproj:21:    <OutputPath>bin\Debug\</OutputPath>
+SDK-Log-Capture-Tool.csproj:22:    <DefineConstants>DEBUG;TRACE</DefineConstants>
+SDK-Log-Capture-Tool.csproj:28:    <DebugType>pdbonly</DebugType>
+SDK-Log-Capture-Tool.sln:10:            Debug|Any CPU = Debug|Any CPU
+SDK-Log-Capture-Tool.sln:14:            {04DD0C25-96FA-4E3D-9650-81C3E7B47241}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+SDK-Log-Capture-Tool.sln:15:            {04DD0C25-96FA-4E3D-9650-81C3E7B47241}.Debug|Any CPU.Build.0 = Debug|Any CPU
 ```
 
----
-
-你觀察得非常精準，和碩！這個「跳出兩次 MessageBox」的問題，通常是因為：
-
-- `TextChanged` 事件在輸入每個字元時都會觸發一次
-- 而你在 `CheckTextBoxes()` 中的錯誤條件（例如 `_monitor == null`）每次都成立
-- 所以 `MessageBox.Show()` 被重複呼叫
-
----
-
-## ✅ 解法：加入「防重複觸發」機制
-
-你可以使用一個旗標（例如 `bool _hasShownModbusError`）來記錄是否已經顯示過錯誤視窗，避免重複彈出。
-
----
-
-## 🧱 修改建議：Form.cs
-
-### 🔹 Step 1：新增欄位
-
-```csharp
-private bool _hasShownModbusError = false;
-```
-
-### 🔹 Step 2：修改 `CheckTextBoxes()` 中的錯誤處理邏輯
-
-```csharp
-if (_monitor == null)
-{
-    if (!_hasShownModbusError)
-    {
-        MessageBox.Show("Modbus 未初始化", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        txtISNATEQ.Clear();
-        _hasShownModbusError = true;
-    }
-    return;
-}
-```
-
----
-
-## ✅ 額外建議：何時重置旗標？
-
-如果你在某個時機點（例如重新初始化 Modbus）希望再次顯示錯誤提示，可以在那裡重設：
-
-```csharp
-_hasShownModbusError = false;
-```
-
-例如在 `Form_Load()` 或 `ReconnectModbus()` 中。
-
----
-
-## ✅ Git Commit 建議
-
-```
-fix: prevent duplicate MessageBox popups on txtISNATEQ.TextChanged
-
-- Added _hasShownModbusError flag to suppress repeated error dialogs
-- Ensured MessageBox.Show only triggers once per session
-```
-
----
-
-當然有，和碩！在 C# 中，如果你有一個 `Dictionary<string, double>`，你可以使用 `foreach` 迴圈來逐一列印所有的鍵值對，不需要知道索引值。這是最簡潔且語意清楚的方式。
-
----
-
-## ✅ 範例程式碼
-
-```csharp
-Dictionary<string, double> data = new Dictionary<string, double>
-{
-    { "Pressure", 1.234 },
-    { "LeakRate", 0.056 },
-    { "TestTime", 12.5 }
-};
-
-foreach (var kvp in data)
-{
-    Console.WriteLine($"{kvp.Key}: {kvp.Value}");
-}
-```
-
----
-
-## 🧠 說明
-
-- `kvp` 是 `KeyValuePair<string, double>` 的簡寫
-- `kvp.Key` 是字典的鍵（例如 `"Pressure"`）
-- `kvp.Value` 是對應的值（例如 `1.234`）
-- `$"{...}"` 是字串插值語法，可讀性高且效能佳
-
----
-
-## ✅ 額外技巧：格式化數值
-
-如果你想讓數值顯示三位小數，可以這樣寫：
-
-```csharp
-Console.WriteLine($"{kvp.Key}: {kvp.Value:F3}");
-```
-
----
-
-## ✅ Git Commit 建議（如果你要加進專案）
-
-```
-feat: add dictionary dump utility using foreach loop
-
-- Prints all key-value pairs from Dictionary<string, double>
-- Supports formatted output with three decimal places
-```
-
----
-
-feat: simulate test data using random values in Dictionary<string, double>
-
-- Replaced fixed values with randomized pressure, leak rate, and test time
-- Added formatted output with three decimal places
-
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23247962/SDK-Log-Capture-Tool.zip)
-
-```
-feat: Add Modbus RTU communication settings
-- Configure Baudrate, Parity, and StopBits for the Modbus client to ensure proper RTU communication.
-```
+由於目前尚在開發階段，所以執行起來會跑到`#if DEBUG`包含的區域。但如果有一天我要在正式環境開發，不希望專案執行`#if DEBUG`裡面的區塊，我需要如何設定呢?
