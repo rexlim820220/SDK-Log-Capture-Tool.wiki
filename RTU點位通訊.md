@@ -127,13 +127,6 @@ SDK-Log-Capture-Tool.sln:15:            {04DD0C25-96FA-4E3D-9650-81C3E7B47241}.D
 
 由於目前尚在開發階段，所以執行起來會跑到`#if DEBUG`包含的區域。但如果有一天我要在正式環境開發，不希望專案執行`#if DEBUG`裡面的區塊，我需要如何設定呢?
 
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23253093/SDK-Log-Capture-Tool.zip)
+114臺北市內湖區民權東路六段15巷23樓2號
 
-```
-Feat: Implement N2 Filler UI logic and input validation
-
-Implement logic to:
-- Clear ATEQ values when the ISN field is empty.
-- Enable/disable Upload buttons and set start times dynamically based on whether ISN fields are populated in loop tabs.
-- Add event handlers for N2 Filler section (Allow_N2_Start, N2_manual_CheckedChanged, Allow_N2_Upload, Reset_N2_Start, N2_UploadSFIS_Click) to manage button states and data flow.
-```
+早上09:30~~17:00
