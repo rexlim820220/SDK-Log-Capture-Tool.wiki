@@ -130,5 +130,3 @@ SDK-Log-Capture-Tool.sln:15:            {04DD0C25-96FA-4E3D-9650-81C3E7B47241}.D
 114臺北市內湖區民權東路六段15巷23樓2號
 
 早上09:30~~17:00
-
-<img width="757" height="457" alt="image" src="https://github.com/user-attachments/assets/fe78a6bd-007f-4f20-b9f8-8207ad6931ab" />
