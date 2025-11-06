@@ -245,4 +245,102 @@
 
 ---
 
-要不要我幫你再改成適合「郵件回報」或「專案日誌」用的正式版本？
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/PISCES~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/PISCES~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;
+	mso-ruby-visibility:none;}
+col
+	{mso-width-source:auto;
+	mso-ruby-visibility:none;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:12.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:新細明體, serif;
+	mso-font-charset:136;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+ruby
+	{ruby-align:left;}
+rt
+	{color:windowtext;
+	font-size:9.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:新細明體, serif;
+	mso-font-charset:136;
+	mso-char-type:none;
+	display:none;}
+-->
+</style>
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
+Description | Address Mode | Read/Write Type | Conversion AB->BA | Conversion ABCD->CDAB | Conversion ABCDEFGH->EFGHABCD | PLC Name | Mapping Device Name | PLC Address Type | Mapping Address Type | PLC Address | Mapping Address | Table Size | PLC Use Tag | Device Use Tag | PLC Tag Name | Device Tag Name | Use Interlock | Interlock Disable Mode | Interlock Device Name | Interlock Address Type | Interlock Address | Interlock Tag Use
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+警報1 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 1 | 173 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+警報2 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 2 | 175 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+警報3 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 3 | 181 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+警報4 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 4 | 312 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+警報5 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 5 | 493 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+狀態1抽空 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 2 | 6 | 5 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+狀態2加氣 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 7 | 28 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+狀態3保壓 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 10 | 26 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+狀態4合格 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 11 | 608 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+狀態5完成 | 0 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 7 | 12 | 18 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+設定壓力 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 20 | 200 | 2 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+產品型號 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 10 | 7380 | 4 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+介質名稱 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 1 | 234 | 5 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+系統真空 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 30 | 4400 | 2 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+產品壓力 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 40 | 868 | 2 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+壓差 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 50 | 1020 | 2 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+預設壓差 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 60 | 1035 | 2 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+保壓時間 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 11 | 70 | 4 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+加氣時間 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 11 | 100 | 7 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+啟動 | 0 | 0 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 2 | 3 | 13 | 902 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+單位 | 1 | 1 | 0 | 0 | 0 | MODBUS Server | Inovance H3U Series | 9 | 12 | 110 | 1070 | 1 | 0 | 0 |   |   | 0 | 1 |   | 0 | 0 | 0
+
+
+
+</body>
+
+</html>
+
