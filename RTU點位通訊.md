@@ -9,6 +9,7 @@
 - **测试驱动**：先实现核心方法（如上传结果），然后逐步添加其他功能。
 - **依赖管理**：提供的代码有外部依赖（如SFISTSPWebServiceSoapClient，这是WCF/SOAP客户端），需要添加服务引用。
 
+
 以下是逐步整合建议，包括代码调整、项目结构变更和潜在问题处理。
 
 ### 1. **准备项目环境**
@@ -255,4 +256,6 @@
 若有需要，是否考慮添加互鎖機制來提升安全？
 
 你有空時，我們可以開個短會或線上聊聊你的想法？謝謝！
+
+<img width="1920" height="1080" alt="Screenshot from 2025-11-06 11-39-02" src="https://github.com/user-attachments/assets/e5673db3-0fcb-42a7-910f-3dafdef0a1b7" />
 
