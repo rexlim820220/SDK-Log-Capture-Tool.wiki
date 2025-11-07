@@ -246,6 +246,4 @@
 
 ---
 
-https://git.cambrian.pegatroncorp.com:8443/Pisces_Zhang/sdk-log-capture-tool/-/wikis/%E6%B0%AE%E6%B0%A3%E5%A1%AB%E5%85%85%E6%A9%9F%E8%B3%87%E6%96%99%E8%AE%80%E5%8F%96%E9%9C%80%E6%B1%82
-
-[Kaspersky防毒軟體 安裝更新病毒碼及離線掃描SOP 2.pdf](https://github.com/user-attachments/files/23387558/Kaspersky.SOP.2.pdf)
+http://172.18.220.93:180/Pisces_Zhang/sdk-log-capture-tool
