@@ -247,3 +247,5 @@
 ---
 
 http://172.18.220.93:180/Pisces_Zhang/sdk-log-capture-tool
+
+以下的寫法: ``` if (is_auto.Checked && _monitor.TryGetResult(out var result) && !string.IsNullOrEmpty(txtISNATEQ.Text)) { #if DEBUG Random rand = new Random(); result.Parameters = new Dictionary<string, double> { { "Pressure", rand.NextDouble() * 5.0 }, { "LeakRate", rand.NextDouble() * 0.1 }, { "TestTime", rand.NextDouble() * 30.0 } }; #endif txtPressureATEQ.Text = result.Parameters["Pressure"].ToString("F3"); txtLeakATEQ.Text = result.Parameters["LeakRate"].ToString("F3"); txtStatusATEQ.Text = result.Status; } ``` 在我的MSVS可以邊譯建置成功，但在其他人的環境會出現以下問題: CS1003 語法錯誤,必須是''。 CS0103 名稱'var'不存在於目前的內容中 CS0103 名稱 'result'不存在於目前的內容中 為甚麼?
