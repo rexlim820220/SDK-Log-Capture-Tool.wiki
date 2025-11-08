@@ -221,3 +221,6 @@ flowchart TD
         modified:   BU18Screw/SharedLibraries/mtd-share-lib-robotuilibrary/RobotUiLibrary/RobotUiLibrary/bin/Debug/RobotUiLibrary.dll
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23428660/SDK-Log-Capture-Tool.zip)
+
