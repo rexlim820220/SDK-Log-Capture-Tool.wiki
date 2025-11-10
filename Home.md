@@ -166,3 +166,6 @@ bool isTestRunning = (stepCode[4] &amp; (1 &lt;&lt; 5)) == 0;
 校對 Alarm bitmask 對應意義，以正確標示 log 中異常原因。
 
 建立最小監控模板（建議每秒讀取：0x0000、0x006D、0x00C8）。
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23446888/SDK-Log-Capture-Tool.zip)
+
