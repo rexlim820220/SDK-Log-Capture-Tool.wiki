@@ -195,66 +195,17 @@ flowchart TD
 ```
 
 ```
-using System;
-using System.Net.Sockets;
-using System.Threading.Tasks;
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   App.config
+        modified:   Form1.cs
+        modified:   Properties/Settings.Designer.cs
+        modified:   Properties/Settings.settings
+        modified:   SDK-Log-Capture-Tool.csproj
 
-public class SyncTCPSocket : IDisposable
-{
-    private TcpClient _client;
-    private NetworkStream _stream;
-
-    // 省略建構子、Connect、IsConnected、Dispose …（保持不變）
-
-    #region ==== 1. 您原本的 API（byte[]）====
-
-    /// <summary>
-    /// 您原本的寫法：byte[] + offset + count
-    /// </summary>
-    public async Task SendAsync(byte[] buffer, int offset, int count)
-    {
-        if (_stream == null) throw new InvalidOperationException("Not connected");
-        await _stream.WriteAsync(buffer, offset, count).ConfigureAwait(false);
-    }
-
-    #endregion
-
-    #region ==== 2. 支援 Socket.SendAsync 的多載（ArraySegment）====
-
-    /// <summary>
-    /// 直接呼叫底層 Socket.SendAsync（支援 SocketFlags）
-    /// </summary>
-    public Task<int> SendAsync(ArraySegment<byte> buffer, SocketFlags socketFlags)
-    {
-        if (_client?.Client == null) throw new InvalidOperationException("Not connected");
-
-        // Socket.SendAsync 會回傳實際送出的位元組數
-        var tcs = new TaskCompletionSource<int>();
-        var args = new SocketAsyncEventArgs
-        {
-            SocketFlags = socketFlags
-        };
-        args.SetBuffer(buffer.Array, buffer.Offset, buffer.Count);
-        args.Completed += (s, e) =>
-        {
-            if (e.SocketError == SocketError.Success)
-                tcs.SetResult(e.BytesTransferred);
-            else
-                tcs.SetException(new SocketException((int)e.SocketError));
-        };
-
-        bool willRaise = _client.Client.SendAsync(args);
-        if (!willRaise)   // 同步完成
-        {
-            if (args.SocketError == SocketError.Success)
-                tcs.SetResult(args.BytesTransferred);
-            else
-                tcs.SetException(new SocketException((int)args.SocketError));
-        }
-
-        return tcs.Task;
-    }
-
-    #endregion
-}
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        SFIS/WebServiceFunc.cs
+        Web References/
 ```
