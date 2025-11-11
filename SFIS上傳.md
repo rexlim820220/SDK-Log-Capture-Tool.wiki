@@ -195,17 +195,12 @@ flowchart TD
 ```
 
 ```
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-        modified:   App.config
-        modified:   Form1.cs
-        modified:   Properties/Settings.Designer.cs
-        modified:   Properties/Settings.settings
-        modified:   SDK-Log-Capture-Tool.csproj
+feat: add WebService integration and update project settings
 
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        SFIS/WebServiceFunc.cs
-        Web References/
+- Modified App.config and Settings files
+- Updated Form1.cs logic
+- Adjusted project file (SDK-Log-Capture-Tool.csproj)
+- Added SFIS/WebServiceFunc.cs
+- Included Web References
+
 ```
