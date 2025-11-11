@@ -194,13 +194,5 @@ flowchart TD
     style Q fill:#F44336, color:white
 ```
 
-```
-feat: add WebService integration and update project settings
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23470143/SDK-Log-Capture-Tool.zip)
 
-- Modified App.config and Settings files
-- Updated Form1.cs logic
-- Adjusted project file (SDK-Log-Capture-Tool.csproj)
-- Added SFIS/WebServiceFunc.cs
-- Included Web References
-
-```
