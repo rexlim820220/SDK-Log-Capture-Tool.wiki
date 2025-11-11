@@ -162,4 +162,34 @@ namespace BU18Screw.CoreLogic.Components
 }
 ```
 
-https://mermaid.live/view#pako:eNp1lG1P01AUx7_KyfUNxDnaPZZGTcZgMBhssi0arS-67sIWu3b2QZyEZBAfUFGJMhVNIMiDvjFGMYKo8bso7bZv4e0tD6vifbHsNv_f-Z-d_1mnkaQWMeLRhKxOSSVRMyDXLyhATuyKgPZ__GwuvWvV79gL9_d3H8JgPgn5qqyKRSBP2vMNAV2FM2fOQ9-0gC7iQhZrN8oSTpiK5Hd141g3ZSOm1xSpq6wrPiiKhtgtoBnXxP3UzcKkJlZLQIvAQRVo11-1Z58JyBU5p4-axUlnzaU3zaVVyKZjGRjH102sG6SXY2WcKvuJciiXy0Amnc1B6942ZBPJrF_UKzfPFrTz-fEUDyXDqPI9PWxvwM9GOD_LMP4w0-PoeuKqLGPJyGhq0ZSMpDKhUtRj1E-NBoiRg8Bh_1iDrmQy2w3240176YsHGaBIgiDW6k5rbQH-4wP286_2dsPDJig76LCvV6y57cMJ6FVV0TF0XRpNdXuAQQoMOWF-W28u3m2vrVjzm6236_bKYnNuD3RDKyuTHmSIIsljD0MzMfy6-xT2dx-Quz2_aD1YPUKwUhSUf4LMxTNgzS3bTz6fHONfWVsbH-3GCwFR6-ErLp9VpWvYIHuw3tx5BZ0JBRg-zDCMp-1hyo44y7H8vV2fhRAUagbWod3Ysfa24DTkcwkOqmLNWUwPOkLR1GGI1NsN0Y1vf3fLnZiHSlFqlFCt5QYZbWv7nv18mWit25-s9y892lGqHTueKUubg1h8BLrYc-kRb2pjVJ4mcrcBqnMS6EjkpACSlMsQzvmrttc-NDf2ftcXOnP7XX90RKZduXsZdlNxp-3J48LJ9VxNZ72DLTBqMvllMFGWZf5UKB5LhBkfSKqsavxUqWzgTlnmQMb1xYOh2H9lFw5kiVAoGIx4ZMiHJrVyEfHOUHyogrWK6FzRtFNAQEYJV8iwePK1KGrXnEWcIUxVVC6rauUQ01RzsoT4CVHWyc2skvcU7i-LZJ2PJWTQWIurpmIgPkwrIH4a3UR8kIn6OS7Isb1hjmGiHOtDNSJh_BEuGuoNBKNMhAmHojM-dItaMn7nOTmhSIRlo70BduYPT1P1LA
+```
+flowchart TD
+    A["使用者按下 GUI Upload 按鈕"] --> B{"WebServiceFunc.UploadResultAsync(isn, data)"}
+    
+    subgraph "Web Service 通道"
+        B --> C["產生 SOAP Request"]
+        C --> D["HTTP POST 至 SFIS.asmx<br>URL: http://192.168.100.50/SFIS/CollectProductInfo.asmx"]
+        D --> E["SFIS Web Server (IIS) 接收"]
+        E --> F["執行 CollectProductInfo.asmx 方法"]
+        F --> G["回傳 SOAP Response (XML)"]
+        G --> H["代理類別解析為 string"]
+        H --> I["回傳 true → 上傳成功"]
+    end
+
+    subgraph "TCP 備援通道"
+        B -- "Web Service 失敗" --> J["TCP Socket 連線 192.168.100.20:5000"]
+        J --> K["發送 4 bytes 長度 + UTF8 payload"]
+        K --> L["SFIS TCP Server 接收並解析"]
+        L --> M["處理資料並儲存"]
+        M --> N["回傳 1 byte ACK (1=OK)"]
+        N --> O["接收 ACK → 回傳 true"]
+    end
+
+    I --> P["GUI 顯示「上傳成功」"]
+    O --> P
+    J -- "連線失敗" --> Q["GUI 顯示「上傳失敗」"]
+    
+    style A fill:#4CAF50, color:white
+    style P fill:#8BC34A, color:white
+    style Q fill:#F44336, color:white
+```
