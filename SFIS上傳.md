@@ -193,3 +193,5 @@ flowchart TD
     style P fill:#8BC34A, color:white
     style Q fill:#F44336, color:white
 ```
+
+我在呼叫以下的函示時，發生錯誤: ``` Task<int> sendByte = Client.SendAsync(new ArraySegment<byte>(input), SocketFlags.None) .ContinueWith((t) => ``` 他的錯誤名稱為:方法 'SendAsync' 沒有任何多載使用 2 個引數 在我目前的定義為: ``` public async Task SendAsync(byte[] buffer, int offset, int count) { if (_stream == null) throw new InvalidOperationException("Not connected"); await _stream.WriteAsync(buffer, offset, count); } ``` 你可以幫我生成一個多載的版本嗎?
