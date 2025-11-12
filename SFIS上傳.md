@@ -1,26 +1,38 @@
-目前，WebServiceFunc的實作已經告一段落，並且進入了測試的階段。但當我試圖將資料上拋給SFIS，就會觸發以下的錯誤:
+我在透過以下的腳本將資料上傳至Web服務時:
 
 ```
-System.Web.Services.Protocols.SoapException: 'Server was unable to process request. ---> Object reference not set to an instance of an object.'
+public async Task<bool> UploadResultAsync(string isn, string data)
+        {
+            try
+            {
+                string response = await Task.Run(() => _soapClient.WTSP_RESULT(
+                    programId: "TSP_DTAUTO",
+                    programPassword: ":e5T.?H3?n",
+                    ISN: "259845070017",
+                    error: "",
+                    device: "980532",
+                    TSP: "TimBaking",
+                    data: "startTime:2025-11-12 15:39:55|endTime:2025-11-12 16:39:55",
+                    status: 0,
+                    CPKFlag: "N"
+                ));
+                return !string.IsNullOrEmpty(response) && response.Contains("OK");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[WebService] Upload failed: {ex.Message}");
+            }
+            return await UploadViaTcpAsync(isn, data);
+        }
 ```
 
-其詳細的error log為:
-
+單純透過以下的網址手動輸入`WTSP_RESULT`的值，會顯示正常:
 ```
-System.Web.Services.Protocols.SoapException
-  HResult=0x80131501
-  Message=Server was unable to process request. ---> Object reference not set to an instance of an object.
-  Source=System.Web.Services
-  StackTrace: 
-   於 System.Web.Services.Protocols.SoapHttpClientProtocol.ReadResponse(SoapClientMessage message, WebResponse response, Stream responseStream, Boolean asyncCall)
-   於 System.Web.Services.Protocols.SoapHttpClientProtocol.Invoke(String methodName, Object[] parameters)
-   於 SDK_Log_Capture_Tool.pty.sfis.n1.SFISTSPWebService.WTSP_RESULT(String programId, String programPassword, String ISN, String error, String device, String TSP, String data, Int32 status, String CPKFlag) 在 D:\SDK-Log-Capture-Tool\Web References\pty.sfis.n1\Reference.cs:行 428 中
-   於 SDK_Log_Capture_Tool.SFIS.WebServiceFunc.<>c__DisplayClass7_0.<UploadResultAsync>b__0() 在 D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:行 45 中
-   於 System.Threading.Tasks.Task`1.InnerInvoke()
-   於 System.Threading.Tasks.Task.Execute()
+<string xmlns="http://www.pegatroncorp.com/SFISWebService/">1SFIS:TSP TEST SUCCESSFUL (This is only for Testing,Data Not Saved!)(TSP_TRESULT)</string>
 ```
-
-我要如何修正該error?
-
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23493741/SDK-Log-Capture-Tool.zip)
-
+但是，由於呼叫我這行程式的caller寫法如下:
+```
+        public bool UploadResult(string isn, string data)
+            => UploadResultAsync(isn, data).GetAwaiter().GetResult();
+```
+編譯器顯示他會一直卡在UploadResultAsync這一行。這好奇怪，明明手動送出資料可以，為甚麼透過程式送出去一樣的值，程序就被卡住了呢?
