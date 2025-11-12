@@ -19,3 +19,5 @@ System.Web.Services.Protocols.SoapException
    於 System.Threading.Tasks.Task`1.InnerInvoke()
    於 System.Threading.Tasks.Task.Execute()
 ```
+
+我要如何修正該error?
