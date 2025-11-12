@@ -194,5 +194,184 @@ flowchart TD
     style Q fill:#F44336, color:white
 ```
 
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23470143/SDK-Log-Capture-Tool.zip)
+---
 
+這樣說好了，我透過Visual Studio 根據原服務的 WSDL 自動生成以下的Web Reference的代理類別 (proxy class):
+```
+// 
+// 原始程式碼已由 Microsoft.VSDesigner 自動產生，版本 4.0.30319.42000。
+// 
+
+namespace SDK_Log_Capture_Tool.pty.sfis.n1 {
+    using System;
+    using System.Web.Services;
+    using System.Diagnostics;
+    using System.Web.Services.Protocols;
+    using System.Xml.Serialization;
+    using System.ComponentModel;
+    
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Web.Services.WebServiceBindingAttribute(Name="SFISTSPWebServiceSoap", Namespace="http://www.pegatroncorp.com/SFISWebService/")]
+    public partial class SFISTSPWebService : System.Web.Services.Protocols.SoapHttpClientProtocol {
+        
+        private System.Threading.SendOrPostCallback GetDatabaseInformationOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_LOGINOUTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_LOGINOUT_PROGIDOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_CHKROUTEOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_CHKROUTE_AOILOCOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_GETVERSIONOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_RESULTOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_RESULT_MASSDATAOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_GETIMACOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_GETIMAC_TOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_REPAIROperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_REPAIR_LOCOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_DEVIF_MOOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_GETI1394OperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_GETLABELOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_LOADKEYOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_SSD_INPUTDATAOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_INPUTGSDATAOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_ONLINE_REWORK_NOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_SEND_MAILOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_ASSIGN_DEVICEOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_LOADINFOOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback WTSP_TSP_GET_INPUTDATAOperationCompleted;
+        
+        private bool useDefaultCredentialsSetExplicitly;
+        
+        /// <remarks/>
+        public SFISTSPWebService() {
+            this.Url = global::SDK_Log_Capture_Tool.Properties.Settings.Default.SDK_Log_Capture_Tool_pty_sfis_n1_SFISTSPWebService;
+            if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
+                this.UseDefaultCredentials = true;
+                this.useDefaultCredentialsSetExplicitly = false;
+            }
+            else {
+                this.useDefaultCredentialsSetExplicitly = true;
+            }
+        }
+        
+        public new string Url {
+            get {
+                return base.Url;
+            }
+            set {
+                if ((((this.IsLocalFileSystemWebService(base.Url) == true) 
+                            && (this.useDefaultCredentialsSetExplicitly == false)) 
+                            && (this.IsLocalFileSystemWebService(value) == false))) {
+                    base.UseDefaultCredentials = false;
+                }
+                base.Url = value;
+            }
+        }
+        
+        public new bool UseDefaultCredentials {
+            get {
+                return base.UseDefaultCredentials;
+            }
+            set {
+                base.UseDefaultCredentials = value;
+                this.useDefaultCredentialsSetExplicitly = true;
+            }
+        }
+        
+        /// <remarks/>
+        public event GetDatabaseInformationCompletedEventHandler GetDatabaseInformationCompleted;
+        
+        /// <remarks/>
+        public event WTSP_LOGINOUTCompletedEventHandler WTSP_LOGINOUTCompleted;
+        
+        /// <remarks/>
+        public event WTSP_LOGINOUT_PROGIDCompletedEventHandler WTSP_LOGINOUT_PROGIDCompleted;
+        
+        /// <remarks/>
+        public event WTSP_CHKROUTECompletedEventHandler WTSP_CHKROUTECompleted;
+        
+        /// <remarks/>
+        public event WTSP_CHKROUTE_AOILOCCompletedEventHandler WTSP_CHKROUTE_AOILOCCompleted;
+        
+        /// <remarks/>
+        public event WTSP_GETVERSIONCompletedEventHandler WTSP_GETVERSIONCompleted;
+        
+        /// <remarks/>
+        public event WTSP_RESULTCompletedEventHandler WTSP_RESULTCompleted;
+        
+        /// <remarks/>
+        public event WTSP_RESULT_MASSDATACompletedEventHandler WTSP_RESULT_MASSDATACompleted;
+        
+        /// <remarks/>
+        public event WTSP_GETIMACCompletedEventHandler WTSP_GETIMACCompleted;
+        
+        /// <remarks/>
+        public event WTSP_GETIMAC_TCompletedEventHandler WTSP_GETIMAC_TCompleted;
+        
+        /// <remarks/>
+        public event WTSP_REPAIRCompletedEventHandler WTSP_REPAIRCompleted;
+        
+        /// <remarks/>
+        public event WTSP_REPAIR_LOCCompletedEventHandler WTSP_REPAIR_LOCCompleted;
+        
+        /// <remarks/>
+        public event WTSP_DEVIF_MOCompletedEventHandler WTSP_DEVIF_MOCompleted;
+        
+        /// <remarks/>
+        public event WTSP_GETI1394CompletedEventHandler WTSP_GETI1394Completed;
+        
+        /// <remarks/>
+        public event WTSP_GETLABELCompletedEventHandler WTSP_GETLABELCompleted;
+        
+        /// <remarks/>
+        public event WTSP_LOADKEYCompletedEventHandler WTSP_LOADKEYCompleted;
+        
+        /// <remarks/>
+        public event WTSP_SSD_INPUTDATACompletedEventHandler WTSP_SSD_INPUTDATACompleted;
+        
+        /// <remarks/>
+        public event WTSP_INPUTGSDATACompletedEventHandler WTSP_INPUTGSDATACompleted;
+        
+        /// <remarks/>
+        public event WTSP_ONLINE_REWORK_NCompletedEventHandler WTSP_ONLINE_REWORK_NCompleted;
+        
+        /// <remarks/>
+        public event WTSP_SEND_MAILCompletedEventHandler WTSP_SEND_MAILCompleted;
+        
+        /// <remarks/>
+        public event WTSP_ASSIGN_DEVICECompletedEventHandler WTSP_ASSIGN_DEVICECompleted;
+        
+        /// <remarks/>
+        public event WTSP_LOADINFOCompletedEventHandler WTSP_LOADINFOCompleted;
+        
+        /// <remarks/>
+        public event WTSP_TSP_GET_INPUTDATACompletedEventHandler WTSP_TSP_GET_INPUTDATACompleted;
+        
+    ...
+#pragma warning restore 1591
+```
+我要如何將其整合進我原先的`SFIS/WebServiceFunc.cs`內容哩，因為儘管目前後者引用了`SDK_Log_Capture_Tool.pty.sfis.n1`還是毫無作為?
