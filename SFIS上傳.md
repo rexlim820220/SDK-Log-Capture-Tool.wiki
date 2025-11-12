@@ -223,3 +223,4 @@ public async Task<bool> UploadResultAsync(string isn, string data)
 - 容易除錯
 - 未來維護性高
 
+[GitHub.txt](https://github.com/user-attachments/files/23494666/GitHub.txt)
