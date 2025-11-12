@@ -21,3 +21,6 @@ System.Web.Services.Protocols.SoapException
 ```
 
 我要如何修正該error?
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23493741/SDK-Log-Capture-Tool.zip)
+
