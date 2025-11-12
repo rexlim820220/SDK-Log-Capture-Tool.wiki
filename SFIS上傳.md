@@ -1,27 +1,21 @@
-你說的沒錯，我的確需要根據WSDL的定義修改`WTSP_RESULT`的確切參數和返回值，以下是他的確定簽名:
+目前，WebServiceFunc的實作已經告一段落，並且進入了測試的階段。但當我試圖將資料上拋給SFIS，就會觸發以下的錯誤:
 
 ```
-public string WTSP_RESULT(string programId, string programPassword, string ISN, string error, string device, string TSP, string data, int status, string CPKFlag) {
-            object[] results = this.Invoke("WTSP_RESULT", new object[] {
-                        programId,
-                        programPassword,
-                        ISN,
-                        error,
-                        device,
-                        TSP,
-                        data,
-                        status,
-                        CPKFlag});
-            return ((string)(results[0]));
-        }
+System.Web.Services.Protocols.SoapException: 'Server was unable to process request. ---> Object reference not set to an instance of an object.'
 ```
 
-請你幫我修改`WebServiceFunc.cs`中呼叫調用`WTSP_RESULT`的這一行:
-```
-string response = await Task.Run(() => _soapClient.WTSP_RESULT(isn, data));
-```
-因為現在出現了以下錯誤:
-```
-未提供任何可對應到 'SFISTSPWebService.WTSP_RESULT(string, string, string, string, string, string, string, int, string)' 之必要型式參數 'ISN' 的引數
+其詳細的error log為:
 
+```
+System.Web.Services.Protocols.SoapException
+  HResult=0x80131501
+  Message=Server was unable to process request. ---> Object reference not set to an instance of an object.
+  Source=System.Web.Services
+  StackTrace: 
+   於 System.Web.Services.Protocols.SoapHttpClientProtocol.ReadResponse(SoapClientMessage message, WebResponse response, Stream responseStream, Boolean asyncCall)
+   於 System.Web.Services.Protocols.SoapHttpClientProtocol.Invoke(String methodName, Object[] parameters)
+   於 SDK_Log_Capture_Tool.pty.sfis.n1.SFISTSPWebService.WTSP_RESULT(String programId, String programPassword, String ISN, String error, String device, String TSP, String data, Int32 status, String CPKFlag) 在 D:\SDK-Log-Capture-Tool\Web References\pty.sfis.n1\Reference.cs:行 428 中
+   於 SDK_Log_Capture_Tool.SFIS.WebServiceFunc.<>c__DisplayClass7_0.<UploadResultAsync>b__0() 在 D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:行 45 中
+   於 System.Threading.Tasks.Task`1.InnerInvoke()
+   於 System.Threading.Tasks.Task.Execute()
 ```
