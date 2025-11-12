@@ -432,3 +432,7 @@ public MainForm(UploadService uploadService)
 ```
 
 > 這是最快、最乾淨、永不出錯、完全符合 SOLID 的做法。
+
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23495994/SDK-Log-Capture-Tool.zip)
+
+
