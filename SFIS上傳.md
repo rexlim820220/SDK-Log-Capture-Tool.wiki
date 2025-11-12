@@ -1,4 +1,4 @@
-我在透過以下的腳本將資料上傳至Web服務時:
+我在透過以下的腳本將資料上傳至[Web服務](http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx?op=WTSP_RESULT)時:
 
 ```
 public async Task<bool> UploadResultAsync(string isn, string data)
