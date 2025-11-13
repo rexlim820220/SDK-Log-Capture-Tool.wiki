@@ -440,11 +440,12 @@ public MainForm(UploadService uploadService)
 
 我再將你的修改整合進我的專案後，還是有一些問題存在，希望你能夠幫我看看:
 
+```
 |嚴重性|程式碼|說明|檔案|
 |-----|------|---|---|
 |錯誤|CS0050|不一致的存取範圍: 傳回類型 'Task<SfisResult>' 比方法 'ISfisService.UploadResultAsync(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\SfisResult.cs:28|
 |錯誤|CS0050|不一致的存取範圍: 傳回類型 'SfisResult' 比方法 'ISfisService.UploadResult(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\SfisResult.cs:29|
 |錯誤|CS0050|不一致的存取範圍: 傳回類型 'Task<SfisResult>' 比方法 'WebServiceFunc.UploadResultAsync(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:43|
 |錯誤|CS0050|不一致的存取範圍: 傳回類型 'SfisResult' 比方法 'WebServiceFunc.UploadResult(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:74|
-
+```
 
