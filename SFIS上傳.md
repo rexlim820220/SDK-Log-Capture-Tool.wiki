@@ -457,3 +457,13 @@ Refactor SFIS integration for SOLID compliance and update response handling
 
 This refactor improves maintainability, testibility, and user feedback by displaying full SFIS message in 'MessageBox' while adhering to SOLID principle
 ```
+
+---
+
+如同我剛剛提到的，凡是上傳失敗的情況，除了開頭會顯示0之外，他的response會透過","隔開如下:
+
+```
+0 [RESULT_Portal]-ErrorMsg:Input string was not in a correct format., ErrorDetail: at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal) at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info) at SFIS_RESULT.TSP_RESULT.RESULT_Portal()
+```
+
+現在，我想要抓取response中"，"後面的更多詳細ErrorMessage，是不是我只用`_soapClient.WTSP_RESULT`永遠都抓不到呢?
