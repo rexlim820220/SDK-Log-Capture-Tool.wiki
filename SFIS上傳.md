@@ -436,3 +436,47 @@ public MainForm(UploadService uploadService)
 [SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23495994/SDK-Log-Capture-Tool.zip)
 
 
+```
+namespace SDK_Log_Capture_Tool
+{
+    public partial class SDK_Log_Capturer : Form
+    {
+        private WebServiceFunc sfis_water;
+  
+        public SDK_Log_Capturer()
+        {
+            InitializeComponent();
+            sfis_water = new WebServiceFunc();
+            ...
+        }
+        private void btn1UploadSFISWater_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string isn = txt_loop1ISNWater.Text.Trim();
+                string startTime = loop1_STARTTime.Text.Trim();
+                string endTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Trim();
+                string tomData = $"startTime:{startTime}|endTime:{endTime}";
+
+                if (!string.IsNullOrEmpty(isn))
+                {
+                    dataGrid_Water.Rows.Add(isn, "Loop 1", startTime, endTime);
+                    txt_loop1ISNWater.Clear();
+                    loop1_STARTTime.Clear();
+                    btn_loop1UploadSFISWater.Enabled = false;
+                    if (sfis_water.UploadResult(isn, tomData))
+                    {
+                        MessageBox.Show("Upload successful");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Upload failed");
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+}
+```
