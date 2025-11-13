@@ -438,88 +438,13 @@ public MainForm(UploadService uploadService)
 
 ---
 
-如前所述，我想要實做一個SOAP client，已經可以透過以下的代碼取得 `WTSP_RESULT` 的完整 `response` 字串（包含錯誤訊息）:
+我再將你的修改整合進我的專案後，還是有一些問題存在，希望你能夠幫我看看:
 
-```csharp
-namespace SDK_Log_Capture_Tool.SFIS
-{
-    public class WebServiceFunc
-    public async Task<bool> UploadResultAsync(string isn, string data)
-    {
-       try
-       {
-         string response = await Task.Run(() => _soapClient.WTSP_RESULT(
-            programId: "TSP_DTAUTO",
-            programPassword: ":e5T.?H3?n",
-            ISN: "259845070017",
-            error: "",
-            device: "980532",
-            TSP: "TimBaking",
-            data: "startTime:2025-11-12 15:39:55|endTime:2025-11-12 16:39:55",
-            status: 0,
-            CPKFlag: "N"
-          )).ConfigureAwait(false); // 關鍵！
+|嚴重性|程式碼|說明|檔案|
+|-----|------|---|---|
+|錯誤|CS0050|不一致的存取範圍: 傳回類型 'Task<SfisResult>' 比方法 'ISfisService.UploadResultAsync(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\SfisResult.cs:28|
+|錯誤|CS0050|不一致的存取範圍: 傳回類型 'SfisResult' 比方法 'ISfisService.UploadResult(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\SfisResult.cs:29|
+|錯誤|CS0050|不一致的存取範圍: 傳回類型 'Task<SfisResult>' 比方法 'WebServiceFunc.UploadResultAsync(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:43|
+|錯誤|CS0050|不一致的存取範圍: 傳回類型 'SfisResult' 比方法 'WebServiceFunc.UploadResult(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:74|
 
-          return !string.IsNullOrEmpty(response) && response.Contains("OK");
-        }
-        catch (Exception ex)
-        {
-          Console.WriteLine($"[WebService] Upload failed: {ex.Message}");
-          return await UploadViaTcpAsync(isn, data).ConfigureAwait(false);
-        }
-   }
-
-   public bool UploadResult(string isn, string data)
-      => UploadResultAsync(isn, data).GetAwaiter().GetResult(); // 現在不會死結
-}
-```
-
-但是，整個服務的入口是一個由`Form.cs`所維護的GUI，他會透過以下的方式初始化`WebServiceFunc`並將資料上拋到SFIS:
-
-```
-namespace SDK_Log_Capture_Tool
-{
-    public partial class SDK_Log_Capturer : Form
-    {
-        private WebServiceFunc sfis_water;
-  
-        public SDK_Log_Capturer()
-        {
-            InitializeComponent();
-            sfis_water = new WebServiceFunc();
-            ...
-        }
-        private void btn1UploadSFISWater_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                string isn = txt_loop1ISNWater.Text.Trim();
-                string startTime = loop1_STARTTime.Text.Trim();
-                string endTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Trim();
-                string tomData = $"startTime:{startTime}|endTime:{endTime}";
-
-                if (!string.IsNullOrEmpty(isn))
-                {
-                    dataGrid_Water.Rows.Add(isn, "Loop 1", startTime, endTime);
-                    txt_loop1ISNWater.Clear();
-                    loop1_STARTTime.Clear();
-                    btn_loop1UploadSFISWater.Enabled = false;
-                    if (sfis_water.UploadResult(isn, tomData))
-                    {
-                        MessageBox.Show("Upload successful");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Upload failed");
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-        }
-}
-```
-
-我希望在`Form.cs`能夠在MessageBox.Show將UploadResultAsync的response秀出來，在SOLID原則的規劃下，我能夠如何實現完美的前後端分離?
 
