@@ -449,8 +449,11 @@ public MainForm(UploadService uploadService)
 |錯誤|CS0050|不一致的存取範圍: 傳回類型 'SfisResult' 比方法 'WebServiceFunc.UploadResult(string, string)' 的存取範圍小|D:\SDK-Log-Capture-Tool\SFIS\WebServiceFunc.cs:74|
 ```
 
-我發現在將資料上傳至SFIS時，不管成功與否，資料都不會包含OK。所以我們目前透過response是否包含"OK"的判斷方法可能要更改。以下是回傳的訊息格式:
-- 成功: `1SFIS:TSP TEST SUCCESSFUL (This is only for Testing,Data Not Saved!)(TSP_TRESULT)`
-- 失敗(不只一種): `0ISN [25984507001q] NOT FOUND!(TSP_TRESULT)980532`, `0 [RESULT_Portal]-ErrorMsg:Input string was not in a correct format., ErrorDetail: at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal) at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info) at SFIS_RESULT.TSP_RESULT.RESULT_Portal()`
 
-你能夠在修改判斷邏輯後，把我們迄今的修改用一個英文git comment生成嗎?
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23515431/SDK-Log-Capture-Tool.zip)
+
+```
+Refactor SFIS integration for SOLID compliance and update response handling
+
+This refactor improves maintainability, testibility, and user feedback by displaying full SFIS message in 'MessageBox' while adhering to SOLID principle
+```
