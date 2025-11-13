@@ -436,6 +436,46 @@ public MainForm(UploadService uploadService)
 [SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23495994/SDK-Log-Capture-Tool.zip)
 
 
+---
+
+如前所述，我想要實做一個SOAP client，已經可以透過以下的代碼取得 `WTSP_RESULT` 的完整 `response` 字串（包含錯誤訊息）:
+
+```csharp
+namespace SDK_Log_Capture_Tool.SFIS
+{
+    public class WebServiceFunc
+    public async Task<bool> UploadResultAsync(string isn, string data)
+    {
+       try
+       {
+         string response = await Task.Run(() => _soapClient.WTSP_RESULT(
+            programId: "TSP_DTAUTO",
+            programPassword: ":e5T.?H3?n",
+            ISN: "259845070017",
+            error: "",
+            device: "980532",
+            TSP: "TimBaking",
+            data: "startTime:2025-11-12 15:39:55|endTime:2025-11-12 16:39:55",
+            status: 0,
+            CPKFlag: "N"
+          )).ConfigureAwait(false); // 關鍵！
+
+          return !string.IsNullOrEmpty(response) && response.Contains("OK");
+        }
+        catch (Exception ex)
+        {
+          Console.WriteLine($"[WebService] Upload failed: {ex.Message}");
+          return await UploadViaTcpAsync(isn, data).ConfigureAwait(false);
+        }
+   }
+
+   public bool UploadResult(string isn, string data)
+      => UploadResultAsync(isn, data).GetAwaiter().GetResult(); // 現在不會死結
+}
+```
+
+但是，整個服務的入口是一個由`Form.cs`所維護的GUI，他會透過以下的方式初始化`WebServiceFunc`並將資料上拋到SFIS:
+
 ```
 namespace SDK_Log_Capture_Tool
 {
@@ -480,3 +520,6 @@ namespace SDK_Log_Capture_Tool
         }
 }
 ```
+
+我希望在`Form.cs`能夠在MessageBox.Show將UploadResultAsync的response秀出來，在SOLID原則的規劃下，我能夠如何實現完美的前後端分離?
+
