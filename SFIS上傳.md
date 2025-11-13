@@ -467,3 +467,200 @@ This refactor improves maintainability, testibility, and user feedback by displa
 ```
 
 現在，我想要抓取response中"，"後面的更多詳細ErrorMessage，是不是我只用`_soapClient.WTSP_RESULT`永遠都抓不到呢?
+
+你之前有提到我們可以透過「里氏分離原則」將同一個介面封裝成適合不同場景的應用。現在，讓我們來重新看看以下的WebServiceFunc類別:
+
+```
+namespace SDK_Log_Capture_Tool.SFIS
+{
+    public class WebServiceFunc: ISfisService, IDisposable
+    {
+        // ----------------- TCP ------------------------
+        private readonly SyncTCPSocket _tcpClient;
+        private const string ServerIP = "192.168.100.20";
+        private const int ServerPort = 5000;
+        // ------------- Web Service --------------------
+        private readonly string _programId;
+        private readonly string _programPwd;
+        private readonly SFISTSPWebService _soapClient;
+
+        public WebServiceFunc()
+        {
+            _tcpClient = new SyncTCPSocket(1000, 1000, 1000);
+            try {
+                _tcpClient.Connect(ServerIP, ServerPort);
+            }
+            catch (Exception ex){
+                Console.WriteLine($"連線失敗: {ex.Message}");
+            }
+            // Web Service
+            _soapClient = new SFISTSPWebService();
+            _soapClient.Url = ConfigurationManager.AppSettings["SFISWebServiceUrl"] ?? "http://pty-sfwspd-n1.sfis.pegatroncorp.com/sfiswebservice/sfistspwebservice.asmx";
+            _soapClient.UseDefaultCredentials = true;
+            _soapClient.Timeout = 30000;
+            _programId = ConfigurationManager.AppSettings["SFISProgramId"] ?? "TSP_DTAUTO";
+            _programPwd = ConfigurationManager.AppSettings["SFISProgramPassword"] ?? ":e5T.?H3?n";
+        }
+
+        #region ----- 上傳主方法 -----
+        /// <summary>
+        /// 上傳 ISN + 資料，先走 Web Service，失敗則走 TCP
+        /// </summary>
+        public async Task<SfisResult> UploadResultAsync(string isn, string data)
+        {
+            try
+            {
+                string response = await Task.Run(() => _soapClient.WTSP_RESULT(
+                    programId: _programId,
+                    programPassword: _programPwd,
+                    ISN: isn,
+                    error: "",
+                    device: "980532",
+                    TSP: "TimBaking",
+                    data: data,
+                    status: 0,
+                    CPKFlag: "N"
+                )).ConfigureAwait(false);
+
+                bool isSuccess = !string.IsNullOrEmpty(response) && response.StartsWith("1");
+                return isSuccess
+                    ? SfisResult.Success(response)
+                    : SfisResult.Failure(response, "Response does not contain '1' and 'SUCCESSFUL'.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[WebService] Upload failed: {ex.Message}");
+                bool tcpSuccess = await UploadViaTcpAsync(isn, data).ConfigureAwait(false);
+                return tcpSuccess
+                    ? SfisResult.Success("TCP fallback successful.")
+                    : SfisResult.Failure("", $"Web and TCP upload failed: {ex.Message}");
+            }
+        }
+
+        public SfisResult UploadResult(string isn, string data)
+            => UploadResultAsync(isn, data).GetAwaiter().GetResult();
+
+        #endregion
+
+        #region ----- TCP 實作 -----
+
+        private async Task<bool> UploadViaTcpAsync(string isn, string data)
+        {
+            if (!_tcpClient.IsConnected)
+            {
+                try { _tcpClient.Connect(ServerIP, ServerPort); }
+                catch { return false; }
+            }
+
+            string payload = $"{isn}|{data}";
+            byte[] bytes = Encoding.UTF8.GetBytes(payload);
+            byte[] len = BitConverter.GetBytes((UInt32)bytes.Length);
+
+            try
+            {
+                await _tcpClient.SendAsync(len, 0, 4);
+                await _tcpClient.SendAsync(bytes, 0, bytes.Length);
+
+                byte[] ack = new byte[1]; // 接收回應 (簡單只收一個 byte 代表 OK=1 / NG=0)
+                int rc = await _tcpClient.ReceiveAsync(ack, 0, 1);
+                return rc == 1 && ack[0] == 1;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+        #endregion
+
+        public void Dispose()
+        {
+            _tcpClient?.Dispose();
+        }
+    }
+}
+```
+
+由於我目前把呼叫_soapClient.WTSP_RESULT的方法連同其傳入的參數寫在UploadResultAsync內，但是，實務上我們有三種不同場景的應用，而這三種不同的應用雖然都會將資料上傳至SFIS，裡面攜帶的參數卻不盡相同。我希望在維持SFIS上傳業務邏輯的大方向上，用SOLID原則把裡面的參數裝起來。這樣，我們在Form.cs內呼叫不同場景的WebServiceFunc物件時，可以區分他是給A場景還是B場警。
+具體來說，我有以下兩個廠景，各自宣告了對應的WebServiceFunc在Form.cs裡:
+```
+    public partial class SDK_Log_Capturer : Form
+    {
+        private AteqStatusMonitor _monitor;
+        private readonly ISfisService _f620sfisService;
+        private readonly ISfisService _watersfisService;
+        public SDK_Log_Capturer(ISfisService sfisService = null)
+        {
+            InitializeComponent();
+            _f620sfisService  = sfisService ?? new WebServiceFunc(); // 場景A
+            _watersfisService = sfisService ?? new WebServiceFunc(); // 場景B
+        }
+     }
+
+        private void F620_UploadSFIS_Click(object sender, EventArgs e) // 場景A用到的上船呼叫
+        {
+            try
+            {
+                string isn = txtISNATEQ.Text.Trim();
+                string startTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Trim();
+                string pressure = txtPressureATEQ.Text.Trim();
+                string leak = txtLeakATEQ.Text.Trim();
+                string status = txtStatusATEQ.Text.Trim();
+                string ateqData = $"PRES:{pressure}|LEAK:{leak}|STAT:{status}";
+
+                if (!string.IsNullOrEmpty(isn))
+                {
+                    dgvFIFOATEQ.Rows.Add(isn, startTime, pressure, leak, status);
+                    txtISNATEQ.Clear();
+                    txtPressureATEQ.Clear();
+                    txtLeakATEQ.Clear();
+                    txtStatusATEQ.Clear();
+                    btn_upload_SFIS.Enabled = false;
+
+                    SfisResult result = _f620sfisService.UploadResult(isn, ateqData);
+                    MessageBox.Show(
+                        result.IsSuccess
+                            ? $"Upload Successful: {result.Response}"
+                            : $"Upload Failed: {result.Response}\nError: {result.ErrorMessage}",
+                        result.IsSuccess ? "Success" : "Error"
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Upexpected error: {ex.Message}", "Error");
+            }
+        }
+
+
+        private void btn1UploadSFISWater_Click(object sender, EventArgs e) // 場景B用到的上船呼叫
+        {
+            try
+            {
+                string isn = txt_loop1ISNWater.Text.Trim();
+                string startTime = loop1_STARTTime.Text.Trim();
+                string endTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss").Trim();
+                string tomData = $"startTime:{startTime}|endTime:{endTime}";
+
+                if (!string.IsNullOrEmpty(isn))
+                {
+                    dataGrid_Water.Rows.Add(isn, "Loop 1", startTime, endTime);
+                    txt_loop1ISNWater.Clear();
+                    loop1_STARTTime.Clear();
+                    btn_loop1UploadSFISWater.Enabled = false;
+
+                    SfisResult result = _watersfisService.UploadResult(isn, tomData);
+                    MessageBox.Show(
+                        result.IsSuccess
+                            ? $"Upload Successful: {result.Response}"
+                            : $"Upload Failed: {result.Response}\nError: {result.ErrorMessage}",
+                        result.IsSuccess? "Success": "Error"
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Upexpected error: {ex.Message}", "Error");
+            }
+        }
+```
+請根據我提出的需求進行程式碼重構。
