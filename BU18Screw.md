@@ -222,10 +222,9 @@ flowchart TD
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
 
-
-[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23595839/sdk-log-capture-tool.zip)
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23602345/SDK-Log-Capture-Tool.zip)
 
 ```
-feat: Replace EasyModbus with NModbus for Modbus RTU communication
-This commit replaces the EasyModbus library with NModbus to handle Modbus RTU communication within the ATEQ transport layer. The primary goal is to leverage the more robust and flexible NModbus library, particularly for improved handling of serial port operations and adherence to standard Modbus protocols.
+fix(ATEQ): Refactor status monitoring logic and fix unassigned variable error
+Integrated several stability fixes and minor refactorings across the ATEQ monitoring system and UI handler.
 ```
