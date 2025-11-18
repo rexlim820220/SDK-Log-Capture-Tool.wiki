@@ -225,3 +225,7 @@ flowchart TD
 
 [sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23595839/sdk-log-capture-tool.zip)
 
+```
+feat: Replace EasyModbus with NModbus for Modbus RTU communication
+This commit replaces the EasyModbus library with NModbus to handle Modbus RTU communication within the ATEQ transport layer. The primary goal is to leverage the more robust and flexible NModbus library, particularly for improved handling of serial port operations and adherence to standard Modbus protocols.
+```
