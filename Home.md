@@ -167,6 +167,5 @@ bool isTestRunning = (stepCode[4] &amp; (1 &lt;&lt; 5)) == 0;
 
 建立最小監控模板（建議每秒讀取：0x0000、0x006D、0x00C8）。
 
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23446888/SDK-Log-Capture-Tool.zip)
+[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23647717/sdk-log-capture-tool.zip)
 
-http://ptx-sftsp-n1.sfis.pegatroncorp.com/SFISWebService/SFISTSPWebService.asmx
