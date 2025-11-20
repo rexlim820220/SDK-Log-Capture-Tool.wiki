@@ -222,9 +222,5 @@ flowchart TD
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
 
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23602345/SDK-Log-Capture-Tool.zip)
+[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23647731/sdk-log-capture-tool.zip)
 
-```
-fix(ATEQ): Refactor status monitoring logic and fix unassigned variable error
-Integrated several stability fixes and minor refactorings across the ATEQ monitoring system and UI handler.
-```
