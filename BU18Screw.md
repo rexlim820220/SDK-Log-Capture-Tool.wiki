@@ -222,5 +222,5 @@ flowchart TD
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
 
-[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23647731/sdk-log-capture-tool.zip) (最新版的，在產線上跑好的)
+[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/23701241/sdk-log-capture-tool.zip)
 
