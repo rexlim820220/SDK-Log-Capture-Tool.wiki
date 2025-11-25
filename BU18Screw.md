@@ -222,6 +222,9 @@ flowchart TD
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
 
-[跟J大的對話.docx](https://github.com/user-attachments/files/23711785/J.docx)
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23740727/SDK-Log-Capture-Tool.zip)
 
+```
+git commit -m "Refactor(ATEQ): Update FIFO DataGridView to use Program ID instead of Pressure" -m "This commit refactors the ATEQ status monitoring logic to display the 'programID' in the 'dgvFIFOATEQ' DataGridView instead of the 'pressure' value. This aligns the display with the current data structure requirements when processing SFIS data updates."
+```
 
