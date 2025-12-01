@@ -222,9 +222,14 @@ flowchart TD
 ```
 但我根本沒有動到SharedLibraries裡面的source code。為什麼會這樣?
 
-[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23740727/SDK-Log-Capture-Tool.zip)
+[SDK-Log-Capture-Tool.zip](https://github.com/user-attachments/files/23848229/SDK-Log-Capture-Tool.zip)
 
 ```
-git commit -m "Refactor(ATEQ): Update FIFO DataGridView to use Program ID instead of Pressure" -m "This commit refactors the ATEQ status monitoring logic to display the 'programID' in the 'dgvFIFOATEQ' DataGridView instead of the 'pressure' value. This aligns the display with the current data structure requirements when processing SFIS data updates."
-```
+feat(sfis): add CheckRoute sync/async APIs and extend parameters for station routing
 
+Added CheckRouteAsync and CheckRoute methods to ISfisService
+Implemented new route-checking logic in WebServiceFunc, including SOAP call to WTSP_CHKROUTE
+Added new SFIS parameters (StationId, UserId, Line) required for route verification
+Improved workflow so upload operations validate SFIS routing before sending results
+Maintained backward compatibility with existing sync API patterns
+```
