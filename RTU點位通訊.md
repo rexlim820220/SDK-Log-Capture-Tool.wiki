@@ -221,3 +221,4 @@
 
 <img alt="{748F7AA7-5A60-40A3-91D6-C428C37FD36C}" src="https://github.com/user-attachments/assets/141722f6-46c1-419c-836c-5f4b44bc496b" />
 
+[sdk-log-capture-tool.zip](https://github.com/user-attachments/files/24303337/sdk-log-capture-tool.zip)
