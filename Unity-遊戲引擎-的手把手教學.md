@@ -90,9 +90,3 @@ public class PlayerMovement : MonoBehaviour
 使用鍵盤上的 WASD 鍵或方向鍵，您應該可以看到正方形物件在場景中移動了。
 您可以隨時在「Inspector」視窗中更改 Speed 的值（當遊戲正在運行時也可以調整，但更改不會被保存），觀察速度的變化。
 
-<img width="1920" height="2880" alt="image" src="https://github.com/user-attachments/assets/24790dd8-0bcf-4fa7-b00e-bab4f114be86" />
-
-
-
-[2025-video-google-chrome-2026-01-06-15-19-09_Z1ABApUm.zip](https://github.com/user-attachments/files/24450729/2025-video-google-chrome-2026-01-06-15-19-09_Z1ABApUm.zip)
-
